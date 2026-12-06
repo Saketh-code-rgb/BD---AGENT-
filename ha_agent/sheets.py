@@ -2,6 +2,7 @@
 verification report, and optional Google Sheets upload (CSV is always
 written, so the Sheet is never a single point of failure)."""
 
+import re
 from pathlib import Path
 
 from .config import env, env_path
@@ -147,6 +148,95 @@ def write_outputs(run_path, final, checked):
     return out
 
 
+# Column widths (px) for the 15 columns, in order.
+_WIDTHS = [56, 250, 170, 170, 240, 250, 320, 210, 210, 250, 130, 560, 92, 96, 170]
+_PRIORITY = {"High": ((0.99, 0.89, 0.87), (0.71, 0.16, 0.11)),
+             "Medium": ((1.0, 0.95, 0.83), (0.62, 0.42, 0.0)),
+             "Low": ((0.91, 0.93, 0.96), (0.33, 0.37, 0.45))}
+
+
+def _tidy(col, value):
+    """Shorter, line-broken text for the Google Sheet (CSV keeps the raw form)."""
+    v = re.sub(r"&g_mp=[^\s|]*", "", str(value))  # Maps tracking parameter: noise
+    if col == "Opening email / DM":
+        v = re.sub(r"\n\s*\n+", "\n", v).replace("\n--- LinkedIn DM ---\n", "\n\nLINKEDIN DM\n")
+    if col == "Source":
+        v = v.replace(" | ", "\n")
+    if col == "Company name + website/Maps link":
+        name, _, links = v.partition(" - http")
+        if links:
+            v = name + "\n" + ("http" + links).replace(" | Maps: ", "\nMaps: ")
+    return v
+
+
+def _rgb(t):
+    return {"red": t[0], "green": t[1], "blue": t[2]}
+
+
+def _style(sh, ws, values):
+    """Make the tab readable: wrapped text inside each cell, fixed widths, a dark
+    header, zebra rows, coloured priority chips, bold company names."""
+    sid, n, ncol = ws.id, len(values), len(SHEET_COLUMNS)
+    meta = sh.fetch_sheet_metadata({"fields": "sheets(properties.sheetId,bandedRanges.bandedRangeId,conditionalFormats)"})
+    reqs = []
+    for sheet in meta["sheets"]:
+        if sheet["properties"]["sheetId"] == sid:
+            reqs += [{"deleteBanding": {"bandedRangeId": b["bandedRangeId"]}} for b in sheet.get("bandedRanges", [])]
+    rng = lambda r0, r1, c0=0, c1=ncol: {"sheetId": sid, "startRowIndex": r0, "endRowIndex": r1, "startColumnIndex": c0, "endColumnIndex": c1}
+    reqs += [
+        {"updateSheetProperties": {"properties": {"sheetId": sid, "gridProperties": {"frozenRowCount": 1, "frozenColumnCount": 2, "hideGridlines": True},
+                                                  "tabColorStyle": {"rgbColor": _rgb((0.95, 0.36, 0.25))}},
+                                   "fields": "gridProperties.frozenRowCount,gridProperties.frozenColumnCount,gridProperties.hideGridlines,tabColorStyle"}},
+        # body: wrap inside the cell, top-aligned, comfortable padding
+        {"repeatCell": {"range": rng(1, n + 1), "cell": {"userEnteredFormat": {
+            "wrapStrategy": "WRAP", "verticalAlignment": "TOP", "horizontalAlignment": "LEFT",
+            "padding": {"top": 6, "bottom": 6, "left": 8, "right": 8},
+            "textFormat": {"fontFamily": "Arial", "fontSize": 10, "bold": False, "foregroundColorStyle": {"rgbColor": _rgb((0.15, 0.17, 0.22))}}}},
+            "fields": "userEnteredFormat(wrapStrategy,verticalAlignment,horizontalAlignment,padding,textFormat)"}},
+        # header
+        {"repeatCell": {"range": rng(0, 1), "cell": {"userEnteredFormat": {
+            "backgroundColorStyle": {"rgbColor": _rgb((0.11, 0.12, 0.18))}, "wrapStrategy": "WRAP",
+            "verticalAlignment": "MIDDLE", "horizontalAlignment": "CENTER", "padding": {"top": 8, "bottom": 8, "left": 6, "right": 6},
+            "textFormat": {"fontFamily": "Arial", "fontSize": 10, "bold": True, "foregroundColorStyle": {"rgbColor": _rgb((1, 1, 1))}}}},
+            "fields": "userEnteredFormat(backgroundColorStyle,wrapStrategy,verticalAlignment,horizontalAlignment,padding,textFormat)"}},
+        {"updateDimensionProperties": {"range": {"sheetId": sid, "dimension": "ROWS", "startIndex": 0, "endIndex": 1},
+                                       "properties": {"pixelSize": 78}, "fields": "pixelSize"}},
+        # zebra rows
+        {"addBanding": {"bandedRange": {"range": rng(1, n + 1), "rowProperties": {
+            "firstBandColorStyle": {"rgbColor": _rgb((1, 1, 1))}, "secondBandColorStyle": {"rgbColor": _rgb((0.965, 0.97, 0.985))}}}}},
+        # thin row separators and an accent line under the header
+        {"updateBorders": {"range": rng(1, n + 1), "innerHorizontal": {"style": "SOLID", "colorStyle": {"rgbColor": _rgb((0.88, 0.89, 0.92))}},
+                           "bottom": {"style": "SOLID", "colorStyle": {"rgbColor": _rgb((0.88, 0.89, 0.92))}}}},
+        {"updateBorders": {"range": rng(0, 1), "bottom": {"style": "SOLID_THICK", "colorStyle": {"rgbColor": _rgb((0.95, 0.36, 0.25))}}}},
+    ]
+    for i, w in enumerate(_WIDTHS[:ncol]):
+        reqs.append({"updateDimensionProperties": {"range": {"sheetId": sid, "dimension": "COLUMNS", "startIndex": i, "endIndex": i + 1},
+                                                   "properties": {"pixelSize": w}, "fields": "pixelSize"}})
+    # short columns centred: Rank, First channel, Priority, Checked
+    for c in (0, 10, 12, 13, 14):
+        reqs.append({"repeatCell": {"range": rng(1, n + 1, c, c + 1), "cell": {"userEnteredFormat": {"horizontalAlignment": "CENTER", "verticalAlignment": "TOP"}},
+                                    "fields": "userEnteredFormat(horizontalAlignment,verticalAlignment)"}})
+    reqs.append({"repeatCell": {"range": rng(1, n + 1, 11, 12), "cell": {"userEnteredFormat": {"textFormat": {"fontSize": 9}}},
+                                "fields": "userEnteredFormat.textFormat.fontSize"}})
+    reqs.append({"repeatCell": {"range": rng(1, n + 1, 0, 1), "cell": {"userEnteredFormat": {"textFormat": {"bold": True, "fontSize": 12}}},
+                                "fields": "userEnteredFormat.textFormat(bold,fontSize)"}})
+    for r, row in enumerate(values, start=1):
+        bg, fg = _PRIORITY.get(row[12], _PRIORITY["Low"])
+        reqs.append({"repeatCell": {"range": rng(r, r + 1, 12, 13), "cell": {"userEnteredFormat": {
+            "backgroundColorStyle": {"rgbColor": _rgb(bg)}, "textFormat": {"bold": True, "foregroundColorStyle": {"rgbColor": _rgb(fg)}}}},
+            "fields": "userEnteredFormat(backgroundColorStyle,textFormat.bold,textFormat.foregroundColorStyle)"}})
+        name_len = len(row[1].split("\n")[0])
+        reqs.append({"updateCells": {"range": rng(r, r + 1, 1, 2), "rows": [{"values": [{
+            "userEnteredValue": {"stringValue": row[1]},
+            "textFormatRuns": [{"startIndex": 0, "format": {"bold": True, "fontSize": 11}}]
+                              + ([{"startIndex": name_len, "format": {"bold": False, "fontSize": 9, "foregroundColorStyle": {"rgbColor": _rgb((0.16, 0.38, 0.85))}}}]
+                                 if name_len < len(row[1]) else [])}]}],
+            "fields": "userEnteredValue,textFormatRuns"}})
+    # let every row grow to fit its wrapped text
+    reqs.append({"autoResizeDimensions": {"dimensions": {"sheetId": sid, "dimension": "ROWS", "startIndex": 1, "endIndex": n + 1}}})
+    sh.batch_update({"requests": reqs})
+
+
 def export_google_sheet(run_path, final, title):
     """Upload the 15 columns to Google Sheets (needs a service account JSON
     and the sheet shared with that account). Returns URL or None."""
@@ -164,7 +254,12 @@ def export_google_sheet(run_path, final, title):
         except gspread.WorksheetNotFound:
             ws = sh.add_worksheet(title=title[:90], rows=len(final) + 5, cols=len(SHEET_COLUMNS))
         rows = sheet_rows(final, review_state(run_path))
-        ws.update([SHEET_COLUMNS] + [[str(r[c]) for c in SHEET_COLUMNS] for r in rows])
+        values = [[_tidy(c, r[c]) for c in SHEET_COLUMNS] for r in rows]
+        ws.update([SHEET_COLUMNS] + values)
+        try:
+            _style(sh, ws, values)
+        except Exception as e:  # styling is cosmetic: never fail the export over it
+            u.log_error("sheets-style", title, e)
         print(f"   Google Sheet updated: tab '{title[:90]}'")
         return sh.url
     except Exception as e:
