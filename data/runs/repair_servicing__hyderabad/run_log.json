@@ -1,0 +1,52 @@
+{
+  "time": "2026-12-06T18:50:09",
+  "industry": "Repair and Servicing",
+  "location": "Hyderabad",
+  "cities": [
+    "Hyderabad"
+  ],
+  "requested": 10,
+  "raw_places": 414,
+  "candidates": 338,
+  "duplicates_removed": 10,
+  "checked": 15,
+  "verified": 13,
+  "dropped": 2,
+  "llm_assessed": 13,
+  "reused_from_cache": 0,
+  "good_fit": 12,
+  "final_leads": 10,
+  "errors": 0,
+  "sheet_url": null,
+  "verify_policy": "standard",
+  "seconds_total": 423.3,
+  "seconds_by_stage": {
+    "discovery": 226.5,
+    "verification": 0.4,
+    "enrichment": 110.9,
+    "contacts": 1.0,
+    "outreach": 84.3
+  },
+  "api_calls": {
+    "gemini": 24,
+    "places": 0,
+    "hunter": 1,
+    "search": 0,
+    "overpass": 11,
+    "nominatim": 1,
+    "website_pages": 1
+  },
+  "gemini_tokens": {
+    "input": 10598,
+    "output": 5621
+  },
+  "estimated_cost_usd": {
+    "gemini": 0.0033,
+    "google_places": 0.0,
+    "hunter": 0.0,
+    "web_search": 0.0,
+    "total_usd": 0.0033
+  },
+  "cost_per_lead_usd": 0.00033,
+  "error_list": []
+}

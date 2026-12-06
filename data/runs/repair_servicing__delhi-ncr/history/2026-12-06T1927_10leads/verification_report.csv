@@ -1,0 +1,38 @@
+﻿company,city,source_url,source_record,website_resolves,name_on_website,phone_on_website,maps_listing_live,maps_phone_match,contact_channel,result,status,in_final_list,notes
+Mobile Hub,Delhi,https://www.openstreetmap.org/node/12495418307,PASS,N/A,N/A,N/A,FAIL,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+Cashify,Gurugram,https://www.openstreetmap.org/node/14405510602,PASS,N/A,N/A,N/A,FAIL,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; email missing
+IFB Point,Noida,https://www.openstreetmap.org/node/12208769442,PASS,N/A,N/A,N/A,FAIL,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Cromā,Faridabad,https://www.openstreetmap.org/node/11696716996,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Vipin electrical works,Ghaziabad,https://www.openstreetmap.org/way/1376970399,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; email missing
+Akash Communication,Delhi,https://www.openstreetmap.org/node/11886528851,PASS,N/A,N/A,N/A,FAIL,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+IFB Point,Gurugram,https://www.openstreetmap.org/node/12588966450,PASS,N/A,N/A,N/A,FAIL,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Inspirisys Solutions Limited,Noida,https://www.openstreetmap.org/node/9938860297,PASS,PASS,PASS,FAIL,FAIL,N/A,PASS,KEPT,Verified (website),No,email missing
+Reliance Digital,Faridabad,https://www.openstreetmap.org/node/11696726784,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Gupta Watch Repairing,Ghaziabad,https://www.openstreetmap.org/node/11569364760,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Future World,Delhi,https://www.openstreetmap.org/node/13077813027 ; https://www.openstreetmap.org/node/13077813028,PASS,N/A,N/A,N/A,FAIL,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Maruti Suzuki,Gurugram,https://www.openstreetmap.org/node/11037384824,PASS,N/A,N/A,N/A,FAIL,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+L.E.D. Terminal,Noida,https://www.openstreetmap.org/node/5276887882,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+Samsung,Faridabad,https://www.openstreetmap.org/node/11696755935,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Saggu Automobiles,Ghaziabad,https://www.openstreetmap.org/node/11693100780,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; email missing
+Akash Communication,Delhi,https://www.openstreetmap.org/node/13447649966,PASS,N/A,N/A,N/A,FAIL,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Mannat Gadgets,Gurugram,https://www.openstreetmap.org/node/12647109296,PASS,FAIL,N/A,N/A,FAIL,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,website did not load: https://www.mannatgadgets.com; address missing; email missing
+Star Telecom Centre,Noida,https://www.openstreetmap.org/node/5276888033,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,email missing
+HP World,Faridabad,https://www.openstreetmap.org/node/10902531317,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Keychron India,Ghaziabad,https://www.openstreetmap.org/node/13305772267,PASS,PASS,PASS,FAIL,N/A,N/A,PASS,KEPT,Verified (website),No,email missing
+Samsung,Delhi,https://www.openstreetmap.org/way/1498625600,PASS,N/A,N/A,N/A,FAIL,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; email missing
+Motorola Service Center (Moto Services),Gurugram,https://www.openstreetmap.org/way/415211222,PASS,PASS,PASS,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; email missing
+Amico Electronics,Noida,https://www.openstreetmap.org/node/7124277893,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+iNvent-Apple,Faridabad,https://www.openstreetmap.org/node/10902608164,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Blue Star Drycleaners,Ghaziabad,https://www.openstreetmap.org/node/12686468156,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,No,address missing; email missing
+Maruti Suzuki,Delhi,https://www.openstreetmap.org/node/13508699278,PASS,N/A,N/A,N/A,FAIL,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Suraj Computers,Gurugram,https://www.openstreetmap.org/node/12647116365,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+Rai Airconditioner Private Limited,Noida,https://www.openstreetmap.org/node/9041105454,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,email missing
+OCEAN79 DRYCLEANERS,Faridabad,https://www.openstreetmap.org/node/10902598790,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+ss electronics,Ghaziabad,https://www.openstreetmap.org/node/12595820604,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Accel IT Services,Delhi,https://www.openstreetmap.org/node/5655284936,PASS,PASS,PASS,FAIL,FAIL,N/A,PASS,KEPT,Verified (website),No,
+Apple Fixit,Gurugram,https://www.openstreetmap.org/node/14151247818,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+Azad Hind Electricals,Noida,https://www.openstreetmap.org/node/9041105457,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,No,address missing; email missing
+Roxy Drycleaners,Ghaziabad,https://www.openstreetmap.org/node/3901121099,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; email missing
+DJI Drone Sales and Repair,Delhi,https://www.openstreetmap.org/node/14430653501,PASS,PASS,PASS,PASS,N/A,N/A,PASS,KEPT,Verified (website),Yes,
+Samsung Sales & Service - Dwarka,Gurugram,https://www.openstreetmap.org/node/12223919661,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+Sai Electronics Services Centre,Noida,https://www.openstreetmap.org/node/9568895010,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,No,email missing

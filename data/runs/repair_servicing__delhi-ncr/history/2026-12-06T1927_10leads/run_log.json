@@ -1,0 +1,56 @@
+{
+  "time": "2026-12-06T19:27:50",
+  "industry": "Repair and Servicing",
+  "location": "Delhi NCR",
+  "cities": [
+    "Delhi",
+    "Gurugram",
+    "Noida",
+    "Faridabad",
+    "Ghaziabad"
+  ],
+  "requested": 10,
+  "raw_places": 2060,
+  "candidates": 1001,
+  "duplicates_removed": 811,
+  "checked": 37,
+  "verified": 16,
+  "dropped": 21,
+  "llm_assessed": 12,
+  "reused_from_cache": 13,
+  "good_fit": 12,
+  "final_leads": 10,
+  "errors": 0,
+  "sheet_url": null,
+  "verify_policy": "standard",
+  "seconds_total": 221.3,
+  "seconds_by_stage": {
+    "discovery": 31.0,
+    "verification": 22.6,
+    "enrichment": 88.0,
+    "contacts": 2.0,
+    "outreach": 76.8
+  },
+  "api_calls": {
+    "gemini": 22,
+    "places": 0,
+    "hunter": 2,
+    "search": 0,
+    "overpass": 0,
+    "nominatim": 0,
+    "website_pages": 21
+  },
+  "gemini_tokens": {
+    "input": 12904,
+    "output": 5087
+  },
+  "estimated_cost_usd": {
+    "gemini": 0.0033,
+    "google_places": 0.0,
+    "hunter": 0.0,
+    "web_search": 0.0,
+    "total_usd": 0.0033
+  },
+  "cost_per_lead_usd": 0.00033,
+  "error_list": []
+}

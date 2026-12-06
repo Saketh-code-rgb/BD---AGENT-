@@ -1,0 +1,33 @@
+{
+  "industry": "repair_servicing",
+  "city": "Hyderabad",
+  "started_at": "2026-12-06T16:22:22",
+  "finished_at": "2026-12-06T16:35:56",
+  "raw records discovered": 138,
+  "duplicates removed": 0,
+  "valid named candidates": 99,
+  "candidates without any contact info": 0,
+  "leads checked (verified + scored)": 20,
+  "dropped (site down, no phone/email)": 0,
+  "leads in tracker": 10,
+  "verification results": {
+    "OSM listing only (no website)": 10
+  },
+  "contact coverage": {
+    "email": 0,
+    "phone": 10,
+    "named decision-maker": 0
+  },
+  "qualified": 10,
+  "outreach-ready (draft + contact)": 10,
+  "google sheets": "Not requested (CSV written)",
+  "tracker csv": "C:\\Users\\Salim\\Downloads\\Human_Archive_BD_Agent\\data\\repair_servicing_hyderabad\\tracker.csv",
+  "errors": [
+    {
+      "time": "2026-12-06T16:31:09",
+      "stage": "discovery",
+      "subject": "Hyderabad shop=tyres",
+      "error": "OpenStreetMap servers busy - category skipped; re-run later"
+    }
+  ]
+}

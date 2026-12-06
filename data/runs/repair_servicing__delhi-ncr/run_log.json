@@ -1,0 +1,369 @@
+{
+  "time": "2026-12-06T19:38:53",
+  "industry": "Repair and Servicing",
+  "location": "Delhi NCR",
+  "cities": [
+    "Delhi",
+    "Gurugram",
+    "Noida",
+    "Faridabad",
+    "Ghaziabad"
+  ],
+  "requested": 50,
+  "raw_places": 1768,
+  "candidates": 1681,
+  "duplicates_removed": 608,
+  "checked": 79,
+  "verified": 65,
+  "dropped": 14,
+  "llm_assessed": 56,
+  "reused_from_cache": 9,
+  "good_fit": 60,
+  "final_leads": 50,
+  "errors": 52,
+  "sheet_url": null,
+  "verify_policy": "standard",
+  "seconds_total": 2029.1,
+  "seconds_by_stage": {
+    "discovery": 195.4,
+    "verification": 231.1,
+    "enrichment": 917.0,
+    "contacts": 165.3,
+    "outreach": 516.9
+  },
+  "api_calls": {
+    "gemini": 106,
+    "places": 83,
+    "hunter": 43,
+    "search": 49,
+    "overpass": 0,
+    "nominatim": 5,
+    "website_pages": 204
+  },
+  "gemini_tokens": {
+    "input": 74548,
+    "output": 26494
+  },
+  "estimated_cost_usd": {
+    "gemini": 0.0181,
+    "google_places": 2.905,
+    "hunter": 0.0,
+    "web_search": 0.0,
+    "total_usd": 2.9231
+  },
+  "cost_per_lead_usd": 0.05846,
+  "error_list": [
+    {
+      "time": "2026-12-06T19:07:10",
+      "stage": "places",
+      "subject": "medical equipment repair in Noida",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:11",
+      "stage": "places",
+      "subject": "two wheeler service centre in Noida",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:11",
+      "stage": "places",
+      "subject": "car service centre in Noida",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:12",
+      "stage": "places",
+      "subject": "AC repair service in Noida",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:21",
+      "stage": "places",
+      "subject": "mobile repair shop in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:25",
+      "stage": "places",
+      "subject": "appliance repair service in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:25",
+      "stage": "places",
+      "subject": "laptop repair centre in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:26",
+      "stage": "places",
+      "subject": "laundry and dry cleaning in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:26",
+      "stage": "places",
+      "subject": "bicycle repair shop in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:27",
+      "stage": "places",
+      "subject": "shoe repair in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:27",
+      "stage": "places",
+      "subject": "watch repair in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:28",
+      "stage": "places",
+      "subject": "refurbished phone store in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:29",
+      "stage": "places",
+      "subject": "medical equipment repair in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:29",
+      "stage": "places",
+      "subject": "two wheeler service centre in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:30",
+      "stage": "places",
+      "subject": "car service centre in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:30",
+      "stage": "places",
+      "subject": "AC repair service in Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:39",
+      "stage": "places",
+      "subject": "mobile repair shop in Ghaziabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:39",
+      "stage": "places",
+      "subject": "electronics repair centre in Ghaziabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:40",
+      "stage": "places",
+      "subject": "appliance repair service in Ghaziabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:41",
+      "stage": "places",
+      "subject": "laptop repair centre in Ghaziabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:44",
+      "stage": "places",
+      "subject": "bicycle repair shop in Ghaziabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:45",
+      "stage": "places",
+      "subject": "shoe repair in Ghaziabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:48",
+      "stage": "places",
+      "subject": "refurbished phone store in Ghaziabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:07:49",
+      "stage": "places",
+      "subject": "medical equipment repair in Ghaziabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:08:19",
+      "stage": "discovery",
+      "subject": "Ghaziabad",
+      "error": "HTTPSConnectionPool(host='places.googleapis.com', port=443): Read timed out. (read timeout=30)"
+    },
+    {
+      "time": "2026-12-06T19:09:37",
+      "stage": "assess",
+      "subject": "Garg electronics",
+      "error": "Gemini failed after 5 attempts: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Max retries exceeded with url: /v1beta/models/gemini-3.5-flash-lite:generateContent (Caused by NameResolutionError(\"HTTPSConnection(host='generativelanguage.googleapis.com', port=443): Failed to resolve 'generativelanguage.googleapis.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "time": "2026-12-06T19:10:52",
+      "stage": "assess",
+      "subject": "RR Electronics - Mobile Repair Shop",
+      "error": "Gemini failed after 5 attempts: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Max retries exceeded with url: /v1beta/models/gemini-3.5-flash-lite:generateContent (Caused by NameResolutionError(\"HTTPSConnection(host='generativelanguage.googleapis.com', port=443): Failed to resolve 'generativelanguage.googleapis.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "time": "2026-12-06T19:12:07",
+      "stage": "assess",
+      "subject": "Rohit Electronics",
+      "error": "Gemini failed after 5 attempts: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Max retries exceeded with url: /v1beta/models/gemini-3.5-flash-lite:generateContent (Caused by NameResolutionError(\"HTTPSConnection(host='generativelanguage.googleapis.com', port=443): Failed to resolve 'generativelanguage.googleapis.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "time": "2026-12-06T19:13:22",
+      "stage": "assess",
+      "subject": "De leather craft",
+      "error": "Gemini failed after 5 attempts: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Max retries exceeded with url: /v1beta/models/gemini-3.5-flash-lite:generateContent (Caused by NameResolutionError(\"HTTPSConnection(host='generativelanguage.googleapis.com', port=443): Failed to resolve 'generativelanguage.googleapis.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "time": "2026-12-06T19:14:37",
+      "stage": "assess",
+      "subject": "Muskan Electronics",
+      "error": "Gemini failed after 5 attempts: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Max retries exceeded with url: /v1beta/models/gemini-3.5-flash-lite:generateContent (Caused by NameResolutionError(\"HTTPSConnection(host='generativelanguage.googleapis.com', port=443): Failed to resolve 'generativelanguage.googleapis.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "time": "2026-12-06T19:15:52",
+      "stage": "assess",
+      "subject": "Mobile Zone",
+      "error": "Gemini failed after 5 attempts: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Max retries exceeded with url: /v1beta/models/gemini-3.5-flash-lite:generateContent (Caused by NameResolutionError(\"HTTPSConnection(host='generativelanguage.googleapis.com', port=443): Failed to resolve 'generativelanguage.googleapis.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "time": "2026-12-06T19:16:48",
+      "stage": "places",
+      "subject": "IFB Point Noida",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:16:59",
+      "stage": "places",
+      "subject": "Cashify Gurugram",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:17:06",
+      "stage": "places",
+      "subject": "Inspirisys Solutions Limited Noida",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:18:41",
+      "stage": "places",
+      "subject": "IFB Point Gurugram",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:19:20",
+      "stage": "places",
+      "subject": "Mobile Hub Delhi",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:20:09",
+      "stage": "places",
+      "subject": "Akash Communication Delhi",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:20:10",
+      "stage": "places",
+      "subject": "Maruti Suzuki Gurugram",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:20:35",
+      "stage": "places",
+      "subject": "Future World Delhi",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:20:57",
+      "stage": "places",
+      "subject": "Akash Communication Delhi",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:20:58",
+      "stage": "places",
+      "subject": "Mannat Gadgets Gurugram",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:21:33",
+      "stage": "places",
+      "subject": "Samsung Delhi",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:22:12",
+      "stage": "places",
+      "subject": "Maruti Suzuki Delhi",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:22:57",
+      "stage": "places",
+      "subject": "Accel IT Services Delhi",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:23:57",
+      "stage": "places",
+      "subject": "DJI Drone Sales and Repair Delhi",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:24:58",
+      "stage": "places",
+      "subject": "Europa Car Care Delhi",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:25:46",
+      "stage": "places",
+      "subject": "Zedex Tata Delhi",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:26:32",
+      "stage": "places",
+      "subject": "Cromā Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:27:46",
+      "stage": "places",
+      "subject": "Reliance Digital Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:28:34",
+      "stage": "places",
+      "subject": "Samsung Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:29:07",
+      "stage": "places",
+      "subject": "HP World Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    },
+    {
+      "time": "2026-12-06T19:30:03",
+      "stage": "places",
+      "subject": "iNvent-Apple Faridabad",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'SearchTextRequest' and limit 'SearchTextRequest per day' of service 'places.googleapis.com' for consumer 'project_numbe"
+    }
+  ]
+}

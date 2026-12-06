@@ -1,0 +1,145 @@
+# =====================================================================
+# Human Archive BD Agent - configuration
+# A new industry or city needs ONLY changes in this file.
+# =====================================================================
+
+# Markets: --city "Delhi NCR" runs all its cities.
+markets:
+  delhi_ncr:
+    label: Delhi NCR
+    cities: [Delhi, Gurugram, Noida, Faridabad, Ghaziabad]
+  hyderabad:
+    label: Hyderabad
+    cities: [Hyderabad]
+
+# Default scoring (any industry can override under its own `scoring:`).
+scoring:
+  weights:
+    ai_fit: 1.0          # x LLM rubric score (0-100)
+    per_location: 2      # per site/branch, counted up to 10
+    decision_fast: 10    # owner/manager can say yes this week
+    decision_medium: 3
+    has_website: 5
+    has_email: 5
+    has_phone: 3
+    named_contact: 5     # a real, sourced decision-maker was found
+  min_fit: 30            # below -> "Not qualified"
+  qualify_min_score: 60  # at/above -> "Qualified"
+
+# ---------------------------------------------------------------------
+# Industries
+#   label        name used on the command line (--industry "...")
+#   targets      what to look for (given to the LLM)
+#   tasks_hint   example recordable tasks (given to the LLM)
+#   osm_tags     OpenStreetMap filters: key=value, or raw Overpass
+#                filters like ["amenity"="recycling"]["recycling_type"="centre"]
+#                Tag list: https://wiki.openstreetmap.org/wiki/Map_features
+#   search_terms Google Places / web search phrases
+# ---------------------------------------------------------------------
+
+repair_servicing:
+  label: Repair and Servicing
+  targets: >-
+    Appliance, mobile and electronics repair, laundry, bicycle, shoe and
+    watch repair, refurbishers, medical-equipment repair, two-wheeler and
+    car service centres.
+  tasks_hint: replacing phone screens, soldering boards, servicing bike engines, repairing appliances, ironing and pressing
+  osm_tags:
+    - craft=electronics_repair
+    - shop=mobile_phone
+    - shop=repair
+    - shop=electronics
+    - shop=computer
+    - shop=laundry
+    - shop=dry_cleaning
+    - shop=bicycle
+    - shop=shoe_repair
+    - craft=shoemaker
+    - craft=watchmaker
+    - shop=motorcycle_repair
+    - shop=car_repair
+  search_terms:
+    - mobile repair shop
+    - electronics repair centre
+    - appliance repair service
+    - laptop repair centre
+    - laundry and dry cleaning
+    - bicycle repair shop
+    - shoe repair
+    - watch repair
+    - refurbished phone store
+    - medical equipment repair
+    - two wheeler service centre
+    - car service centre
+    - AC repair service
+
+healthcare_pharmacy:
+  label: Healthcare and Pharmacy
+  targets: >-
+    Hospitals, clinics, diagnostic and imaging centres, pharmacies, dental
+    clinics and dental labs, pathology, physiotherapy, eye, IVF, vet clinics.
+  tasks_hint: preparing dental crowns, handling blood samples, dispensing medicines, physiotherapy sessions
+  osm_tags:
+    - amenity=dentist
+    - amenity=clinic
+    - healthcare=laboratory
+    - amenity=pharmacy
+    - healthcare=physiotherapist
+    - amenity=veterinary
+    - healthcare=optometrist
+  search_terms: [dental lab, diagnostic centre, pathology lab, physiotherapy clinic, eye clinic, veterinary clinic]
+
+scientific_labs:
+  label: Scientific Labs
+  targets: University research labs, testing and pathology labs, pharma and food quality-control labs, R&D centres.
+  tasks_hint: pipetting samples, running assays, operating lab instruments
+  osm_tags:
+    - healthcare=laboratory
+    - amenity=research_institute
+    - office=research
+  search_terms: [testing laboratory, food testing lab, pharma quality control lab, research lab]
+
+deep_tech:
+  label: Deep Tech
+  targets: Robotics and drones, EV and battery, electronics assembly, 3D printing, precision manufacturing.
+  tasks_hint: assembling circuit boards, building drones, assembling battery packs, operating 3D printers
+  osm_tags:
+    - craft=electronics
+    - industrial=electronics
+    - shop=3d_printing
+    - craft=3d_printing
+  search_terms: [drone manufacturer, EV battery assembly, PCB assembly, 3D printing service, robotics company]
+
+industrial_manufacturing:
+  label: Industrial Manufacturing
+  targets: Factories, assembly lines, metal works, packaging units.
+  tasks_hint: machining parts, welding frames, operating presses, assembling products
+  osm_tags:
+    - man_made=works
+    - industrial=factory
+    - craft=metal_construction
+  search_terms: [manufacturing unit, metal works factory, assembly unit, CNC machining]
+
+construction_hardware:
+  label: Construction and Hardware
+  targets: Building sites, metal fabrication, woodworking, painting, electrical and plumbing contractors.
+  tasks_hint: welding, carpentry, wiring, plumbing installation, painting walls
+  osm_tags:
+    - craft=carpenter
+    - craft=electrician
+    - craft=plumber
+    - craft=painter
+    - craft=metal_construction
+    - craft=welder
+    - shop=hardware
+  search_terms: [fabrication workshop, carpentry workshop, electrical contractor, plumbing contractor]
+
+energy_utilities:
+  label: Energy and Utilities
+  targets: Recycling and sorting centres, solar installers, electrical utilities, data centres.
+  tasks_hint: sorting recyclables, installing solar panels, maintaining electrical equipment
+  osm_tags:
+    - '["amenity"="recycling"]["recycling_type"="centre"]'
+    - craft=solar_installer
+    - telecom=data_center
+  search_terms: [recycling centre, e-waste recycling, solar panel installer, scrap dealer]

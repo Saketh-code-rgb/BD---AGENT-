@@ -1,0 +1,401 @@
+[
+  {
+    "lead_id": "way/1510233714",
+    "name": "Sheet Metal Solutions",
+    "industry": "repair_servicing",
+    "category": "metal_construction",
+    "type_query": "craft=metal_construction",
+    "city": "Delhi",
+    "address": "Plot No - 2, Basai Chowk, Gurgaon, 122001",
+    "latitude": 28.4568253,
+    "longitude": 76.9896586,
+    "website": "https://sheetmetalsolutions.co.in/",
+    "domain": "sheetmetalsolutions.co.in",
+    "phone": "",
+    "phones_all": "",
+    "osm_email": "info@sheetmetalsolutions.co.in;sheetmetalsolution@gmail.com",
+    "brand": "",
+    "opening_hours": "Mo-Sa 10:00-18:00",
+    "source": "OpenStreetMap",
+    "source_id": "way/1510233714",
+    "source_url": "https://www.openstreetmap.org/way/1510233714",
+    "brand_locations": 1,
+    "snippet": "OpenStreetMap listing (craft=metal_construction); 1 location(s) with this name in Delhi; address Plot No - 2, Basai Chowk, Gurgaon, 122001; hours Mo-Sa 10:00-18:00",
+    "emails": [
+      "info@sheetmetalsolutions.co.in",
+      "info@sheetmetalsolutions.co.in ",
+      "info@sheetmetalsolutions.co.in;sheetmetalsolution@gmail.com"
+    ],
+    "site_ok": true,
+    "verification_status": "Verified - website matches business",
+    "verification_confidence": "High",
+    "verification_notes": "email from OpenStreetMap; website loaded: https://sheetmetalsolutions.co.in/; phone missing",
+    "sites": 1,
+    "assessment": {
+      "official_name": "Sheet Metal Solutions",
+      "business_type": "Manufacturer and Supplier of Elevators and Elevator Accessories",
+      "services": [
+        "Manufacturing of Elevators and Elevator Accessories",
+        "Sheet Metal Products Fabrication"
+      ],
+      "fit_score": 85,
+      "workers_estimate": 10,
+      "workers_basis": "Small manufacturing unit in Gurgaon with skilled engineers and a team producing metal products, estimated based on typical small-scale sheet metal fabrication shops.",
+      "tasks": [
+        "Fabricating lift cabins and glass doors",
+        "Welding and assembling car frames and counter weight frames",
+        "Powder coating telecom racks and metal parts",
+        "Handling sheet metal cutting and shaping tools"
+      ],
+      "why": "The business involves skilled hands-on work in metal construction and manufacturing (elevators, canopies, sheet metal products), featuring physical fabrication tasks suitable for cap camera recording. Evidence is moderately thin regarding exact worker count, but leadership is clearly identified under Mr. Yogendra Singh.",
+      "decision_speed": "fast",
+      "locations_claimed_on_site": 1,
+      "named_people": [
+        {
+          "name": "Yogendra Singh",
+          "title": "Guidance / Owner"
+        }
+      ]
+    },
+    "contact": {
+      "name": "Yogendra Singh",
+      "title": "Guidance / Owner",
+      "email": "info@sheetmetalsolutions.co.in",
+      "source": "https://sheetmetalsolutions.co.in/ (named on website) + company inbox from website",
+      "confidence": "Medium",
+      "linkedin": "",
+      "phone": "",
+      "note": ""
+    },
+    "backup": null,
+    "score_breakdown": {
+      "ai_fit": 85.0,
+      "locations": 2,
+      "decision_speed": 10,
+      "website": 5,
+      "email": 5,
+      "phone": 0,
+      "named_contact": 5
+    },
+    "lead_score": 112.0,
+    "qualification": "Qualified",
+    "messages": {
+      "subject": "Recording sheet metal work at Sheet Metal Solutions for AI",
+      "email": "Hi Yogendra,\n\nWe record first-person video of skilled hands-on work to help train AI and robots.\n\nDuring a 1-2 day visit, your team wears a small cap camera while fabricating lift cabins, welding frames, and handling metal cutting tools.\n\nYour business keeps operating normally, and you are paid for the recorded hours.\n\nDo you have 15 minutes this week for a quick call?",
+      "linkedin": "Hi Yogendra. Human Archive records first-person video of skilled trades like sheet metal fabrication and welding to train AI. Your team wears a small cap camera while doing normal work, and you're paid for the hours. Open to a quick chat?",
+      "followup_1": "Hi Yogendra, following up to see if you'd be open to learning how Sheet Metal Solutions can earn extra revenue while helping train AI on tasks like fabricating lift cabins and welding frames.",
+      "followup_2": "Hi Yogendra, just bumping this in case you missed it. Let me know if you are open to a brief chat about our video recording visits."
+    },
+    "approval_status": "Pending review"
+  },
+  {
+    "lead_id": "node/13752024879",
+    "name": "Zedex Tata",
+    "industry": "repair_servicing",
+    "category": "car_repair",
+    "type_query": "shop=car_repair",
+    "city": "Delhi",
+    "address": "69/1, Block B, Wazirpur Industrial Area, Ashok Vihar, New Delhi - 110052",
+    "latitude": 28.7045567,
+    "longitude": 77.1732738,
+    "website": "http://www.zedextata.com",
+    "domain": "zedextata.com",
+    "phone": "+919899375800",
+    "phones_all": "+919899375800",
+    "osm_email": "",
+    "brand": "",
+    "opening_hours": "Mo-Su 09:30-18:30",
+    "source": "OpenStreetMap",
+    "source_id": "node/13752024879",
+    "source_url": "https://www.openstreetmap.org/node/13752024879",
+    "brand_locations": 1,
+    "snippet": "OpenStreetMap listing (shop=car_repair); 1 location(s) with this name in Delhi; address 69/1, Block B, Wazirpur Industrial Area, Ashok Vihar, New Delhi - 110052; hours Mo-Su 09:30-18:30",
+    "emails": [
+      "callcentre.del2@zedextata.co.in",
+      "crosales@zedextata.co.in",
+      "manager.customercare@zedextata.co.in"
+    ],
+    "site_ok": true,
+    "verification_status": "Verified - website matches business",
+    "verification_confidence": "High",
+    "verification_notes": "website loaded: http://www.zedextata.com",
+    "sites": 2,
+    "assessment": {
+      "official_name": "Zedex Tata",
+      "business_type": "car_repair and showroom",
+      "services": [
+        "Tata car service",
+        "Tata car sales"
+      ],
+      "fit_score": 75,
+      "workers_estimate": 10,
+      "workers_basis": "OpenStreetMap listing and multiple showroom/workshop locations imply a moderate staff of mechanics and sales personnel.",
+      "tasks": [
+        "Car repair",
+        "Vehicle servicing"
+      ],
+      "why": "The business operates car repair workshops and showrooms for Tata vehicles, which involves skilled hands-on mechanical work suitable for Human Archive recording.",
+      "decision_speed": "medium",
+      "locations_claimed_on_site": 2,
+      "named_people": []
+    },
+    "contact": {
+      "name": "",
+      "title": "Owner / decision-maker (name not found)",
+      "email": "callcentre.del2@zedextata.co.in",
+      "phone": "+919899375800",
+      "linkedin": "",
+      "source": "http://www.zedextata.com (company inbox only)",
+      "confidence": "Medium",
+      "note": "decision-maker not found - manual research needed"
+    },
+    "backup": null,
+    "score_breakdown": {
+      "ai_fit": 75.0,
+      "locations": 4,
+      "decision_speed": 3,
+      "website": 5,
+      "email": 5,
+      "phone": 3,
+      "named_contact": 0
+    },
+    "lead_score": 95.0,
+    "qualification": "Qualified",
+    "messages": {
+      "subject": "Recording car repair work at Zedex Tata",
+      "email": "Hi there,\n\nWe record first-person video of hands-on work like car repair and vehicle servicing to help train AI and robotics.\n\nA deployment takes 1-2 days at your Delhi sites. Mechanics wear a small cap camera while doing their normal jobs, your showroom keeps operating, and you are paid for the recorded hours.\n\nOpen to a 15-minute call?",
+      "linkedin": "Hi there, Human Archive records first-person video of car repair and vehicle servicing at Zedex Tata in Delhi to train AI. A 1-2 day visit keeps your shop running while mechanics wear a small cap camera, and you're paid for the hours. Open to a quick chat?",
+      "followup_1": "Hi there, following up on recording car repair and vehicle servicing at your Delhi sites for AI training. It requires zero prep from your team and brings in extra revenue for your recorded hours.\nOpen to a quick chat?",
+      "followup_2": "Hi there, just floating this to the top in case you missed it. Open to a quick call this week?"
+    },
+    "approval_status": "Pending review"
+  },
+  {
+    "lead_id": "node/7334256834",
+    "name": "Taaj Automobiles",
+    "industry": "repair_servicing",
+    "category": "car_repair",
+    "type_query": "shop=car_repair",
+    "city": "Delhi",
+    "address": "5, Delhi, 110092",
+    "latitude": 28.6228089,
+    "longitude": 77.2908624,
+    "website": "",
+    "domain": "",
+    "phone": "+918527610064",
+    "phones_all": "+918527610064; +919968021047",
+    "osm_email": "",
+    "brand": "",
+    "opening_hours": "",
+    "source": "OpenStreetMap",
+    "source_id": "node/7334256834",
+    "source_url": "https://www.openstreetmap.org/node/7334256834",
+    "brand_locations": 1,
+    "snippet": "OpenStreetMap listing (shop=car_repair); 1 location(s) with this name in Delhi; address 5, Delhi, 110092",
+    "emails": [],
+    "site_ok": false,
+    "verification_status": "OSM listing only (no website)",
+    "verification_confidence": "Low",
+    "verification_notes": "exists on OpenStreetMap; confirm by phone or visit; email missing",
+    "sites": 1,
+    "assessment": {
+      "official_name": "Taaj Automobiles",
+      "business_type": "car_repair",
+      "services": [
+        "car repair"
+      ],
+      "fit_score": 60,
+      "workers_estimate": 2,
+      "workers_basis": "Evidence is thin (OpenStreetMap listing only), so estimating a small number of mechanics for a single auto repair shop.",
+      "tasks": [
+        "car repair and servicing"
+      ],
+      "why": "Evidence is only a map listing. The business involves skilled hands-on work (car repair), which is a good fit, but lack of website and contact details means we cannot verify ownership or exact worker count.",
+      "decision_speed": "medium",
+      "locations_claimed_on_site": 1,
+      "named_people": []
+    },
+    "contact": {
+      "name": "",
+      "title": "Owner / decision-maker (name not found)",
+      "email": "",
+      "phone": "+918527610064",
+      "linkedin": "",
+      "source": "https://www.openstreetmap.org/node/7334256834 (company phone only)",
+      "confidence": "Low",
+      "note": "decision-maker not found - manual research needed"
+    },
+    "backup": null,
+    "score_breakdown": {
+      "ai_fit": 60.0,
+      "locations": 2,
+      "decision_speed": 3,
+      "website": 0,
+      "email": 0,
+      "phone": 3,
+      "named_contact": 0
+    },
+    "lead_score": 68.0,
+    "qualification": "Qualified",
+    "messages": {
+      "subject": "Recording car repair for AI at Taaj Automobiles",
+      "email": "Hi there,\n\nHuman Archive records first-person video of skilled hands-on work to train AI and robots.\nDuring a 1-2 day visit, your mechanics wear a small cap camera while doing car repair and servicing.\nYour shop keeps operating normally, and you are paid for the recorded hours.\nOpen to a quick 15-minute call to discuss?",
+      "linkedin": "We record first-person video of car repair at Taaj Automobiles to train AI. Mechanics wear a small cap camera during normal work, your shop keeps operating, and you're paid for the hours. Open to a quick chat?",
+      "followup_1": "Just following up on recording car repair at your Delhi site to help train AI and robotics models.\nIt is a simple 1-2 day process where your team wears a small cap camera while doing their usual work.\nYou get paid for the recorded hours with zero disruption to your daily operations.",
+      "followup_2": "I know you are busy running Taaj Automobiles, so I will leave it here. Let me know if you ever want to chat about paid video recording for AI."
+    },
+    "approval_status": "Pending review"
+  },
+  {
+    "lead_id": "node/6911979950",
+    "name": "Ignition Automotive",
+    "industry": "repair_servicing",
+    "category": "car_repair",
+    "type_query": "shop=car_repair",
+    "city": "Delhi",
+    "address": "",
+    "latitude": 28.5070291,
+    "longitude": 77.1763876,
+    "website": "",
+    "domain": "",
+    "phone": "+919899025709",
+    "phones_all": "+919899025709",
+    "osm_email": "",
+    "brand": "",
+    "opening_hours": "",
+    "source": "OpenStreetMap",
+    "source_id": "node/6911979950",
+    "source_url": "https://www.openstreetmap.org/node/6911979950",
+    "brand_locations": 1,
+    "snippet": "OpenStreetMap listing (shop=car_repair); 1 location(s) with this name in Delhi",
+    "emails": [],
+    "site_ok": false,
+    "verification_status": "OSM listing only (no website)",
+    "verification_confidence": "Low",
+    "verification_notes": "exists on OpenStreetMap; confirm by phone or visit; email missing; address missing",
+    "sites": 1,
+    "assessment": {
+      "official_name": "Ignition Automotive",
+      "business_type": "car_repair",
+      "services": [
+        "car repair"
+      ],
+      "fit_score": 50,
+      "workers_estimate": 2,
+      "workers_basis": "Evidence is thin (only a map listing); estimated a modest number of workers for a single car repair location.",
+      "tasks": [
+        "car repair and servicing"
+      ],
+      "why": "Evidence is thin as there is only an OpenStreetMap listing with no website. Car repair involves skilled hands-on work, but without further details, estimates must remain modest.",
+      "decision_speed": "fast",
+      "locations_claimed_on_site": 1,
+      "named_people": []
+    },
+    "contact": {
+      "name": "",
+      "title": "Owner / decision-maker (name not found)",
+      "email": "",
+      "phone": "+919899025709",
+      "linkedin": "",
+      "source": "https://www.openstreetmap.org/node/6911979950 (company phone only)",
+      "confidence": "Low",
+      "note": "decision-maker not found - manual research needed"
+    },
+    "backup": null,
+    "score_breakdown": {
+      "ai_fit": 50.0,
+      "locations": 2,
+      "decision_speed": 10,
+      "website": 0,
+      "email": 0,
+      "phone": 3,
+      "named_contact": 0
+    },
+    "lead_score": 65.0,
+    "qualification": "Qualified",
+    "messages": {
+      "subject": "Recording car repair for AI at Ignition Automotive",
+      "email": "Hi there,\n\nHuman Archive records first-person video of hands-on work like car repair and servicing to train AI and robots.\nWe do a 1-2 day visit where workers wear a small cap camera while doing normal jobs. Your shop keeps operating and gets paid for recorded hours.\nOpen to a quick 15-minute call?",
+      "linkedin": "Hi there, Human Archive records first-person video of car repair and servicing to train AI and robots. Workers wear a small cap camera during normal jobs, your shop keeps operating, and you're paid for recorded hours. Open to a brief chat?",
+      "followup_1": "Hi there, just following up on recording car repair and servicing at your Delhi site. It requires zero prep from your team and your business gets paid for the recorded hours.",
+      "followup_2": "Hi there, last note from me regarding recording work at Ignition Automotive. Let me know if you ever want to chat about it."
+    },
+    "approval_status": "Pending review"
+  },
+  {
+    "lead_id": "node/10750350976",
+    "name": "Ganpati Gas System",
+    "industry": "repair_servicing",
+    "category": "car_repair",
+    "type_query": "shop=car_repair",
+    "city": "Delhi",
+    "address": "100, Sanjay Nagar, Delhi, 110033",
+    "latitude": 28.720425,
+    "longitude": 77.16873,
+    "website": "",
+    "domain": "",
+    "phone": "+919213452425",
+    "phones_all": "+919213452425",
+    "osm_email": "",
+    "brand": "",
+    "opening_hours": "",
+    "source": "OpenStreetMap",
+    "source_id": "node/10750350976",
+    "source_url": "https://www.openstreetmap.org/node/10750350976",
+    "brand_locations": 1,
+    "snippet": "OpenStreetMap listing (shop=car_repair); 1 location(s) with this name in Delhi; address 100, Sanjay Nagar, Delhi, 110033",
+    "emails": [],
+    "site_ok": false,
+    "verification_status": "OSM listing only (no website)",
+    "verification_confidence": "Low",
+    "verification_notes": "exists on OpenStreetMap; confirm by phone or visit; email missing",
+    "sites": 1,
+    "assessment": {
+      "official_name": "Ganpati Gas System",
+      "business_type": "car_repair",
+      "services": [
+        "car repair"
+      ],
+      "fit_score": 50,
+      "workers_estimate": 2,
+      "workers_basis": "Evidence is thin as this is only an OpenStreetMap listing, so a modest estimate of 2 workers is assumed for a small car repair shop.",
+      "tasks": [
+        "car repair and servicing"
+      ],
+      "why": "Evidence is thin, relying only on an OpenStreetMap listing with no website. The business involves skilled hands-on car repair work, but lack of detailed information limits the fit score.",
+      "decision_speed": "medium",
+      "locations_claimed_on_site": 1,
+      "named_people": []
+    },
+    "contact": {
+      "name": "",
+      "title": "Owner / decision-maker (name not found)",
+      "email": "",
+      "phone": "+919213452425",
+      "linkedin": "",
+      "source": "https://www.openstreetmap.org/node/10750350976 (company phone only)",
+      "confidence": "Low",
+      "note": "decision-maker not found - manual research needed"
+    },
+    "backup": null,
+    "score_breakdown": {
+      "ai_fit": 50.0,
+      "locations": 2,
+      "decision_speed": 3,
+      "website": 0,
+      "email": 0,
+      "phone": 3,
+      "named_contact": 0
+    },
+    "lead_score": 58.0,
+    "qualification": "Needs review",
+    "messages": {
+      "subject": "Recording car repair work at Ganpati Gas System",
+      "email": "Hi there,\n\nAt Human Archive, we record first-person video of skilled hands-on work to train AI and robots.\n\nWe would love to visit your Delhi site for 1-2 days to film car repair and servicing. Workers wear a small cap camera while doing their normal jobs, your business keeps operating, and you are paid for the recorded hours.\n\nOpen to a quick 15-minute call?",
+      "linkedin": "Hi there, Human Archive records first-person video of skilled hands-on work to train AI and robots. We'd love to film car repair and servicing at your Delhi site. Your team wears small cap cameras while working normally, and you're paid for the hours. Open to chat?",
+      "followup_1": "Hi there, following up on my previous note about recording car repair and servicing at your Delhi site. Your team just wears a small cap camera during normal work, and you get paid for the recorded hours.",
+      "followup_2": "Hi there, last note from me regarding recording your car repair work for AI training. Let me know if you would be open to a quick chat."
+    },
+    "approval_status": "Pending review"
+  }
+]

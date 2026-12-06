@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BD Intern Assessment - Write-up - Repair and Servicing</title>
+<style>
+  @page { size: A4; margin: 12mm 13mm 13mm; }
+  body { font: 9.3pt/1.42 "Segoe UI", Inter, Arial, sans-serif; color: #1d2030; margin: 0; }
+  h1 { font-size: 15pt; margin: 0; letter-spacing: -.01em; }
+  .sub { color: #5b6075; font-size: 8.8pt; margin: 2px 0 8px; }
+  h2 { font-size: 10.6pt; margin: 9px 0 4px; color: #b93a2c; break-after: avoid; }
+  p { margin: 0 0 5px; }
+  ul, ol { margin: 0 0 5px; padding-left: 16px; } li { margin-bottom: 1.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; margin: 3px 0 6px; }
+  th { text-align: left; background: #f1f2f6; padding: 3px 6px; border-bottom: 1px solid #d9dbe3; }
+  td { padding: 3px 6px; border-bottom: 1px solid #ecedf2; vertical-align: top; }
+  .links { background: #0b0c12; color: #e6e8f0; border-radius: 8px; padding: 7px 11px; font-size: 8.6pt; margin-bottom: 6px; }
+  .links b { color: #ffb39b; }
+  .msg { background: #f6f7fa; border-left: 3px solid #ff8a5c; padding: 5px 9px; font-size: 8.5pt; margin: 3px 0 5px; white-space: pre-line; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .k { font-weight: 600; }
+  .muted { color: #5b6075; }
+</style></head><body>
+
+<h1>BD Intern Assessment — Repair and Servicing · Delhi NCR</h1>
+<p class="sub">Saketh · AI agent that turns "industry + city" into a ranked, verified lead list and sends the first email + LinkedIn DM (test mode)</p>
+<div class="links">
+  <b>Try it live:</b> https://bd-agent.netlify.app &nbsp;·&nbsp; <b>Agent code:</b> [GitHub link] &nbsp;·&nbsp; <b>Demo video:</b> [video link] &nbsp;·&nbsp; <b>Sheet (50 leads):</b> docs.google.com/spreadsheets/d/1uw6OS5UXNWdbhKV6ALGOji94dCnTUvpy0WyEZ2KgOPM<br>
+  Run it: <code>python run.py --industry "Repair and Servicing" --city "Delhi NCR" --count 50</code> or double-click <code>start_app.bat</code> (web app). New industry = one block in <code>industries.yaml</code>, no code.
+</div>
+
+<h2>1. How it works</h2>
+<table>
+  <tr><th style="width:14%">Step</th><th style="width:52%">What happens</th><th>Tool / data source</th></tr>
+  <tr><td class="k">Discover</td><td>City → bounding box; searches every NCR city (Delhi, Gurugram, Noida, Faridabad, Ghaziabad) for the industry's map categories and search terms; merges and de-duplicates across overlapping cities; one row per company, branches counted as sites.</td><td>OpenStreetMap (Nominatim, Overpass), Google Places Text Search</td></tr>
+  <tr><td class="k">Pre-rank</td><td>Cheap ordering before any AI call (repair/craft categories, chains, website, phone) so the budget goes to the best candidates first.</td><td>Python rules</td></tr>
+  <tr><td class="k">Verify</td><td>Website loads and shows the name/phone; Google Maps listing is live and the phone matches; must have a phone or email. Fails are dropped and logged with the reason.</td><td>HTTP checks, Google Places</td></tr>
+  <tr><td class="k">Enrich</td><td>Reads the company's site and listing: sub-type, 2–3 recordable tasks, worker estimate <i>with how it was estimated</i>, fit 0–100 on the industry rubric, decision speed.</td><td>Gemini 3.5 Flash-Lite</td></tr>
+  <tr><td class="k">Contacts</td><td>Hunter.io staff emails → names printed on the company website → LinkedIn profiles via web search. A name is kept only if the company name, city and a decision-maker title appear together; customers/testimonials and company pages are rejected. No match → blank + "ask for owner" + business phone/inbox. Every person carries a source URL.</td><td>Hunter.io, Serper (Google search), company site</td></tr>
+  <tr><td class="k">Rank</td><td>Score = fit × weight + sites (chains first) + decides fast + website + email + phone + named contact; top 30% High, next 40% Medium, rest Low.</td><td>Weights in YAML</td></tr>
+  <tr><td class="k">Write + send</td><td>Subject, 5-line email, ≤600-char DM and two follow-ups per lead, using that shop's own tasks. Sends email; types the DM; follows up.</td><td>Gemini, Gmail SMTP/IMAP, Playwright</td></tr>
+  <tr><td class="k">Output</td><td>15-column Google Sheet, verification report (every business checked, kept or dropped), run log with time and cost per stage.</td><td>Google Sheets API, CSV</td></tr>
+</table>
+
+<h2>2. How I checked it</h2>
+<ul>
+  <li><span class="k">Funnel:</span> 1,768 places found → 1,681 unique → 79 checked → <b>65 verified, 14 removed</b> (no phone or email anywhere) → top 50 by score.</li>
+  <li><span class="k">Businesses (50):</span> 46 confirmed by a live Google Maps listing (21 of them also by their own website), 2 by website only, 2 OpenStreetMap-only rows flagged "confirm by call".</li>
+  <li><span class="k">People:</span> a second, stricter contact pass re-checked every name. <b>33 rows right first time, 17 fixed</b>: 16 names removed — company pages read as people ("DE LEATHER CRAFT"), job titles read as names ("Business Director at …"), a customer quoted in a testimonial, and same-name people in other cities — and 1 real owner added. Result: <b>11 named decision-makers with a source link; 39 left blank as "ask for owner"</b> rather than guessed.</li>
+  <li><span class="k">Bugs caught in testing:</span> "Gurugram" geocoded to a village in Uttarakhand (fixed with aliases); a chain showing 70 sites from a map brand tag (now counted by name); the same shop appearing under two cities (global de-duplication).</li>
+  <li><span class="k">By hand:</span> [N] rows spot-checked by me against Google Maps / the source link ("Checked by you" column); [N] edited by hand ("Edited by hand" column, also tracked automatically when a draft is edited in the app).</li>
+</ul>
+
+<h2>3. Outreach</h2>
+<div class="two">
+<div><p class="k">Opening email (lead #3, Mobile Solution, Delhi)</p>
+<div class="msg">Subject: Recording iPhone &amp; Android chip-level repairs for AI
+Hi Satyan, I'm Saketh from Human Archive. We record first-person video of skilled hands-on work to help train AI and robots.
+We would visit Mobile Solution in Delhi for 1–2 days to film your team doing chip-level repairs, screen replacements and soldering.
+Your technicians just wear a small cap camera during normal work, the business runs as usual, and you get paid for the hours recorded.
+Are you open to a quick 15-minute call this week?</div></div>
+<div><p class="k">LinkedIn DM (≤600 characters)</p>
+<div class="msg">Hi Satyan, I'm Saketh with Human Archive. We record first-person video of skilled hands-on work to train AI and robots. We'd love to visit Mobile Solution in Delhi to film your team doing chip-level repairs, screen replacements and soldering. Technicians wear a small cap camera during normal work, your shop runs as usual, and you are paid for the recorded hours. Would you be open to a 15-minute call?</div></div>
+</div>
+<ul>
+  <li><span class="k">Sending:</span> email through Gmail SMTP; DM through my own logged-in Chrome (Playwright): the agent opens the profile, clicks Message and types — <b>I click Send</b> (LinkedIn has no messaging API for individuals). Test mode is the default: all email goes to my inbox tagged "[TEST → intended recipient]" and all DMs to a friend's profile; live needs a .env switch + <code>--live</code> + typing SEND.</li>
+  <li><span class="k">Follow-ups:</span> day 3 and day 7, in the same thread. Stops on a reply, a bounce, or after the second follow-up (checked over IMAP).</li>
+  <li><span class="k">Avoiding spam / blocks:</span> 20–30 emails a day per inbox, plain text, no links or attachments, a real signature and a "reply stop" line, duplicate sends blocked; SPF/DKIM/DMARC on the sending domain before going live. LinkedIn: max 20 DMs a day, random 60–180 s gaps, real browser and session, a human presses Send.</li>
+</ul>
+
+<h2>4. Numbers</h2>
+<ul>
+  <li><span class="k">One run (50 leads):</span> 33.8 minutes — discovery 3.3, verification 3.9, AI reading of sites 15.3, contacts 2.8, drafting 8.6. Cost <b>$2.92 ($0.06 per lead)</b>: Google Places $2.91, Gemini $0.02, Hunter/Serper free tiers. Re-runs reuse cached checks.</li>
+  <li><span class="k">Expected from 50 (estimate):</span> cold email/DM to small Indian repair shops replies ~10–15% → 5–8 replies, 2–4 calls, 1–2 confirmed visits. Calling or WhatsApp-ing the 30 phone-only shops should roughly double that.</li>
+  <li><span class="k">Could it do 500?</span> Yes: more cities and terms, ~$30 in Places, ~6 h on free AI tiers or ~1 h on paid tiers with parallel checks. Limits are on sending, not finding: 500 emails ≈ 3–4 weeks from one warmed inbox, or several inboxes; LinkedIn stays at 20/day.</li>
+</ul>
+
+<h2>5. What's left</h2>
+<ul>
+  <li><span class="k">Needs a person:</span> pressing Send on LinkedIn (by design), spot-checking rows before outreach, phoning/WhatsApp-ing shops with no named owner, and the visit itself.</li>
+  <li><span class="k">First fix with one more week:</span> decision-maker coverage (11/50 named) — add company-registry directors for Pvt Ltd firms, IndiaMART/Justdial owner names, and a WhatsApp Business channel; then quota-aware scheduling and parallel checks so a 500-lead run finishes in one sitting.</li>
+</ul>
+<p class="muted" style="margin-top:4px">Tools: Python, Gemini 3.5 Flash-Lite (reading sites, scoring, drafting), Google Places + OpenStreetMap (finding/verifying), Serper + Hunter.io (people), Gmail SMTP/IMAP (email, follow-ups), Playwright (LinkedIn), Google Sheets API, FastAPI web app; built with Claude Code.</p>
+</body></html>

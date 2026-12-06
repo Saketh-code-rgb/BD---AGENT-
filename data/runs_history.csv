@@ -1,0 +1,11 @@
+﻿time,industry,location,requested,final_leads,verified,dropped,errors,seconds_total,cost_usd
+2026-12-06T17:22:43,Repair and Servicing,Delhi NCR,5,5,10,0,0,1081.9,0.0024
+2026-12-06T17:45:11,Repair and Servicing,Delhi NCR,50,50,65,25,0,1269.4,0.0154
+2026-12-06T17:53:57,Repair and Servicing,Delhi NCR,50,50,64,34,0,473.2,0.0081
+2026-12-06T17:57:34,Repair and Servicing,Delhi NCR,50,50,65,55,0,150.2,0.0022
+2026-12-06T17:59:25,Repair and Servicing,Delhi NCR,50,50,65,55,0,40.5,0.0
+2026-12-06T18:42:57,Repair and Servicing,Delhi NCR,10,10,15,21,0,52.0,0.0001
+2026-12-06T18:45:08,Repair and Servicing,Delhi NCR,50,50,65,55,0,40.1,0.0
+2026-12-06T18:50:09,Repair and Servicing,Hyderabad,10,10,13,2,0,423.3,0.0033
+2026-12-06T19:27:50,Repair and Servicing,Delhi NCR,10,10,16,21,0,221.3,0.0033
+2026-12-06T19:38:53,Repair and Servicing,Delhi NCR,50,50,65,14,52,2029.1,2.9231

@@ -1,0 +1,97 @@
+{
+  "time": "2026-12-06T20:05:16",
+  "stage": "assessing",
+  "done": 11,
+  "target": 60,
+  "note": "",
+  "rows": [
+    {
+      "company": "Mr. Pronto",
+      "city": "Delhi",
+      "fit": 85,
+      "score": 107.0,
+      "type": "shoe and bag repair chain",
+      "verification": "Verified (website + Google Maps)"
+    },
+    {
+      "company": "Mobile world",
+      "city": "Gurugram",
+      "fit": 40,
+      "score": 57.0,
+      "type": "mobile repair shop",
+      "verification": "Verified (Google Maps listing live)"
+    },
+    {
+      "company": "Tumbledry Dry Clean & Laundry Service",
+      "city": "Noida",
+      "fit": 45,
+      "score": 86.0,
+      "type": "laundry and dry cleaning chain",
+      "verification": "Verified (website + Google Maps)"
+    },
+    {
+      "company": "BR electronics",
+      "city": "Faridabad",
+      "fit": 65,
+      "score": 87.0,
+      "type": "TV repair service",
+      "verification": "Verified (website + Google Maps)"
+    },
+    {
+      "company": "A.S Electronics",
+      "city": "Delhi",
+      "fit": 35,
+      "score": 52.0,
+      "type": "electronics repair shop",
+      "verification": "Verified (Google Maps listing live)"
+    },
+    {
+      "company": "Sharma Communication",
+      "city": "Gurugram",
+      "fit": 45,
+      "score": 62.0,
+      "type": "mobile repair shop",
+      "verification": "Verified (Google Maps listing live)"
+    },
+    {
+      "company": "Garg electronics",
+      "city": "Delhi",
+      "fit": 50,
+      "score": 65.0,
+      "type": "electronics repair centre",
+      "verification": "Verified (Google Maps listing live)"
+    },
+    {
+      "company": "RR Electronics",
+      "city": "Faridabad",
+      "fit": 85,
+      "score": 117.0,
+      "type": "mobile and electronics repair chain",
+      "verification": "Verified (website + Google Maps)"
+    },
+    {
+      "company": "Laptech Services",
+      "city": "Delhi",
+      "fit": 65,
+      "score": 82.0,
+      "type": "laptop and electronics repair centre",
+      "verification": "Verified (Google Maps listing live)"
+    },
+    {
+      "company": "Banwari Lal Watch Company",
+      "city": "Ghaziabad",
+      "fit": 45,
+      "score": 62.0,
+      "type": "watch repair shop",
+      "verification": "Verified (Google Maps listing live)"
+    },
+    {
+      "company": "The Bicycle Studio",
+      "city": "Gurugram",
+      "fit": 75,
+      "score": 109.0,
+      "type": "bicycle shop and repair service",
+      "verification": "Verified (website + Google Maps)"
+    }
+  ]
+}

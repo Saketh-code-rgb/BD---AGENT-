@@ -1,0 +1,23 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.li_session/
+data/cache/
+logs/
+keys/
+*.json.key
+# personal send logs (contain my test inbox / profile)
+data/send_log.json
+data/linkedin_log.json
+data/review*.json
+# demo build files and large videos (video is shared as a link)
+demo/parts/
+demo/*.webm
+demo/*.mp4
+# scratch
+*.log
+.claude/
+site/
+# old-format send logs (contain my test inbox)
+data/*/log.json

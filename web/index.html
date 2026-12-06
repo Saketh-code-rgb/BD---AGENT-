@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Archive · BD Agent</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='%23ff5b4a'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="neural" aria-hidden="true"></canvas>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="gridlight" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <span class="rec"><i></i></span>
+    <div><b>Human Archive</b><small>BD Agent</small></div>
+  </div>
+  <nav class="nav" id="nav">
+    <button data-v="leads" class="on">Leads</button>
+    <button data-v="outreach">Outreach <span class="nbadge" id="navOut" hidden></span></button>
+    <button data-v="runs">Runs</button>
+    <button data-v="settings">Settings <span class="ndot" id="navHealth"></span></button>
+  </nav>
+  <div class="top-right">
+    <button class="askbtn" id="askBtn" title="Ask the agent (Ctrl K)">✦ Ask agent <kbd>Ctrl K</kbd></button>
+    <span id="jobPill" class="pill job" hidden><span class="wave sm"><i></i><i></i><i></i><i></i></span><span id="jobPillTxt">Agent running</span></span>
+    <span id="modePill" class="pill test"><i></i> TEST MODE</span>
+  </div>
+</header>
+
+<main>
+<!-- ============================================================ LEADS -->
+<div class="view" id="view-leads">
+  <section class="hero">
+    <div class="sphere-wrap" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="core"><span></span></div>
+      <canvas id="sphere"></canvas>
+      <div class="sphere-ring"></div>
+    </div>
+    <p class="eyebrow"><span class="ai-badge">✦ AI agent</span> <span id="industryLbl">Business development</span> · India</p>
+    <h1>Find the businesses where <em>skilled hands</em><br>do real work.</h1>
+    <p class="sub">An autonomous agent that discovers, verifies, ranks and writes outreach for real businesses — every company and person checked, with a source.</p>
+    <p class="typing"><span class="caret-dot"></span><span id="typeLine"></span><span class="caret">▍</span></p>
+
+    <form id="searchForm" class="search">
+      <label class="field ind">
+        <span>Industry</span>
+        <select id="industry"></select>
+      </label>
+      <label class="field city">
+        <span>City</span>
+        <select id="city"></select>
+        <input id="cityOther" placeholder="Type a city…" hidden>
+      </label>
+      <label class="field count">
+        <span>Leads</span>
+        <div class="count-row">
+          <input id="countRange" type="range" min="1" max="50" value="10">
+          <input id="count" type="number" min="1" max="50" value="10">
+        </div>
+      </label>
+      <button class="primary" id="findBtn" type="submit">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <span>Find leads</span>
+      </button>
+    </form>
+    <p class="hint" id="eta"></p>
+  </section>
+
+  <div class="horizon" aria-hidden="true"><i></i></div>
+  <section class="pipeline" aria-label="Agent pipeline">
+    <div class="pnode"><div class="pico">⌖</div><b>Discover</b><small>OSM · Google Maps</small></div>
+    <div class="plink"><i></i></div>
+    <div class="pnode"><div class="pico">✓</div><b>Verify</b><small>site · Maps · phone</small></div>
+    <div class="plink"><i></i></div>
+    <div class="pnode"><div class="pico">◎</div><b>Enrich</b><small>LLM reads the site</small></div>
+    <div class="plink"><i></i></div>
+    <div class="pnode"><div class="pico">☺</div><b>Contacts</b><small>Hunter · LinkedIn</small></div>
+    <div class="plink"><i></i></div>
+    <div class="pnode"><div class="pico">▲</div><b>Rank</b><small>rubric 0–100</small></div>
+    <div class="plink"><i></i></div>
+    <div class="pnode"><div class="pico">✎</div><b>Write</b><small>email + DM</small></div>
+    <div class="plink"><i></i></div>
+    <div class="pnode"><div class="pico">➤</div><b>Send</b><small>test mode · human OK</small></div>
+  </section>
+
+  <section id="live" class="card live" hidden>
+    <div class="live-head">
+      <div>
+        <span class="rec small"><i></i></span>
+        <b id="liveTitle">Searching…</b>
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="muted" id="liveStage"></span>
+      </div>
+      <div class="live-actions">
+        <span class="muted" id="liveTimer">0:00</span>
+        <button class="ghost sm danger" id="stopBtn">■ Stop</button>
+      </div>
+    </div>
+    <div class="bar"><i id="liveBar"></i></div>
+    <div class="live-grid">
+      <div id="liveFeed" class="feed"></div>
+      <pre id="liveLog" class="term"></pre>
+    </div>
+  </section>
+
+  <section id="results" hidden>
+    <div class="results-head">
+      <div>
+        <h2 id="resTitle">Leads</h2>
+        <p class="muted" id="resMeta"></p>
+      </div>
+      <div class="review-meter" title="Leads you have checked by hand">
+        <span>Reviewed by you</span><b id="revTxt">0/0</b>
+        <div class="track"><i id="revBar"></i></div>
+      </div>
+    </div>
+    <div class="downloads">
+      <a class="ghost" id="dlSheet"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Sheet · 15 columns</a>
+      <button class="ghost" id="gsBtn"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Google Sheet</button>
+      <a class="ghost" id="dlVer"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/></svg>Verification report</a>
+      <a class="ghost" id="dlTrk"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Full tracker</a>
+      <a class="ghost" id="dlRep"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>Run report</a>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card insights">
+      <div class="ins-head"><span class="spark">✦</span><h3>Agent insights</h3><span class="muted ins-sub">generated from this run</span></div>
+      <div id="insights" class="ins-grid"></div>
+    </div>
+
+    <div class="two">
+      <div class="card"><h3>Funnel</h3><div id="funnel" class="funnel"></div></div>
+      <div class="card"><h3>Lead mix</h3><div id="mix" class="mix"></div></div>
+    </div>
+
+    <div class="card mapcard" id="mapCard">
+      <div class="map-head">
+        <span class="spark">⌖</span><h3>Lead map</h3>
+        <span class="muted ins-sub" id="mapSub">every lead plotted from its verified location · hover to inspect · click to open</span>
+      </div>
+      <div class="map-wrap">
+        <canvas id="leadMap" aria-label="Map of leads"></canvas>
+        <div class="map-tip" id="mapTip" hidden></div>
+        <div class="map-legend"><span><i style="background:#ff5b4a"></i>High</span><span><i style="background:#ffc857"></i>Medium</span><span><i style="background:#8a8fa3"></i>Low</span><span class="muted">size = score</span></div>
+      </div>
+    </div>
+
+    <div class="ask card" id="askCard">
+      <div class="ask-orb" aria-hidden="true"><i></i><i></i><i></i></div>
+      <form id="askForm" class="ask-form" autocomplete="off">
+        <input id="ask" placeholder="Ask the agent… e.g. “high priority leather shops with a named owner”">
+        <kbd>Ctrl K</kbd>
+        <button class="primary sm" type="submit">✦ Ask</button>
+      </form>
+      <div class="ask-reply" id="askReply"><span class="caret-dot"></span><span id="askText">I can filter, rank and summarise these 50 leads for you.</span></div>
+      <div class="ask-sugs" id="askSugs"></div>
+    </div>
+
+    <div class="card table-card">
+      <div class="toolbar">
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" placeholder="Search business, type, contact, phone…">
+        </div>
+        <div class="chips" id="prioChips">
+          <button data-p="" class="chip on">All</button>
+          <button data-p="High" class="chip">High</button>
+          <button data-p="Medium" class="chip">Medium</button>
+          <button data-p="Low" class="chip">Low</button>
+          <button data-p="unchecked" class="chip">To review</button>
+        </div>
+        <select id="pageSize" aria-label="Rows per page"><option>10</option><option selected>25</option><option>50</option></select>
+      </div>
+      <div class="bulkbar" id="bulkbar" hidden>
+        <b id="bulkCount">0 selected</b>
+        <button class="primary sm" id="bulkSend">✉ Send test emails</button>
+        <button class="ghost sm" id="bulkCheck">✓ Mark reviewed</button>
+        <button class="ghost sm" id="bulkClear">Clear</button>
+        <span class="muted" id="bulkNote"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th class="cbx"><input type="checkbox" id="selAll" aria-label="Select page"></th>
+            <th data-sort="rank">#</th><th data-sort="name">Business</th><th data-sort="city">City</th>
+            <th data-sort="workers">Workers</th><th data-sort="score">Score</th><th data-sort="priority">Priority</th>
+            <th>Contact</th><th data-sort="channel">Channel</th><th>Status</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span class="muted" id="pageInfo"></span>
+        <div><button class="ghost sm" id="prev">‹ Prev</button><span id="pageNums"></span><button class="ghost sm" id="next">Next ›</button></div>
+      </div>
+    </div>
+
+    <details class="card audit" id="audit">
+      <summary><span class="spark sm">✓</span><h3>Verification audit</h3><span class="muted" id="auditSum">every business the agent checked — kept and dropped</span><span class="chev">⌄</span></summary>
+      <div class="toolbar flat">
+        <div class="chips" id="auditChips">
+          <button data-a="" class="chip on">All</button>
+          <button data-a="KEPT" class="chip">Kept</button>
+          <button data-a="DROPPED" class="chip">Dropped</button>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="audit-t"><thead id="auditHead"></thead><tbody id="auditRows"></tbody></table></div>
+    </details>
+  </section>
+
+  <section id="empty" class="card empty" hidden>
+    <div class="empty-art"><span class="rec"><i></i></span></div>
+    <h3>No leads here yet</h3>
+    <p class="muted">Choose an industry, a city and how many leads, then press <b>Find leads</b>. Nothing is sent while searching.</p>
+  </section>
+</div>
+
+<!-- ============================================================ OUTREACH -->
+<div class="view" id="view-outreach" hidden>
+  <div class="page-head">
+    <div><h2>Outreach</h2><p class="muted">Every email and LinkedIn DM the agent has sent, follow-up schedule, replies and bounces.</p></div>
+    <button class="primary sm" id="followBtn">↻ Check replies &amp; send due follow-ups</button>
+  </div>
+  <div class="kpis four" id="outKpis"></div>
+  <div class="card table-card">
+    <div class="toolbar flat"><h3 class="tt">Emails</h3><span class="muted" id="fuNote"></span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Business</th><th>Sent to</th><th>Intended recipient</th><th>Touches</th><th>Status</th><th>Last sent</th><th>Next follow-up</th></tr></thead>
+      <tbody id="outRows"></tbody>
+    </table></div>
+  </div>
+  <div class="card table-card">
+    <div class="toolbar flat"><h3 class="tt">LinkedIn DMs</h3></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Business</th><th>Sent to</th><th>Intended profile</th><th>Status</th><th>Time</th></tr></thead>
+      <tbody id="dmRows"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ============================================================ RUNS -->
+<div class="view" id="view-runs" hidden>
+  <div class="page-head"><div><h2>Runs</h2><p class="muted">Each industry × city keeps its latest results (older versions are archived). Click a run to open it.</p></div></div>
+  <div class="run-grid" id="runGrid"></div>
+  <div class="card table-card">
+    <div class="toolbar flat"><h3 class="tt">Run log · time and cost</h3></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Time</th><th>Industry</th><th>Location</th><th>Requested</th><th>Leads</th><th>Verified</th><th>Dropped</th><th>Errors</th><th>Duration</th><th>Cost</th></tr></thead>
+      <tbody id="histRows"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ============================================================ SETTINGS -->
+<div class="view" id="view-settings" hidden>
+  <div class="page-head">
+    <div><h2>Settings &amp; health</h2><p class="muted">What the agent is connected to. Keys live only in the <code>.env</code> file — they are never shown here.</p></div>
+    <button class="ghost" id="deepBtn">⟳ Test connections</button>
+  </div>
+  <div class="settings-grid">
+    <div class="card"><h3>Connections</h3><div id="conn" class="conn"></div></div>
+    <div class="card"><h3>Safety</h3><div id="safety" class="safety"></div>
+      <p class="muted small">Live sending to real businesses is only possible from the command line with <code>--live</code>, <code>LIVE_SENDING_ENABLED=true</code> and typing SEND. This UI always sends in test mode.</p>
+    </div>
+  </div>
+  <div class="card how">
+    <h3>Add or change a key</h3>
+    <ol>
+      <li>Open <code>.env</code> in the project folder (copy <code>.env.example</code> if it doesn't exist).</li>
+      <li>Add a line such as <code>GOOGLE_MAPS_API_KEY=…</code> — no quotes, no spaces.</li>
+      <li>Save, then restart the app (<code>start_app.bat</code>) and press <b>Test connections</b>.</li>
+    </ol>
+    <p class="muted small">New industry or market? Edit <code>industries.yaml</code> — it appears in the Industry and City menus after a restart.</p>
+  </div>
+</div>
+</main>
+
+<!-- drawer -->
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="d-head">
+    <div>
+      <div class="d-chips" id="dChips"></div>
+      <h2 id="dName"></h2>
+      <p class="muted" id="dType"></p>
+    </div>
+    <div class="d-nav">
+      <button class="icon" id="dPrev" aria-label="Previous lead" title="Previous (←)">‹</button>
+      <button class="icon" id="dNext" aria-label="Next lead" title="Next (→)">›</button>
+      <button class="icon" id="dClose" aria-label="Close" title="Close (Esc)">✕</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-t="overview" class="on">Overview</button>
+    <button data-t="verify">Verification</button>
+    <button data-t="contact">Contact</button>
+    <button data-t="outreach">Outreach</button>
+  </div>
+  <div class="d-body" id="dBody"></div>
+  <div class="d-foot">
+    <label class="toggle"><input type="checkbox" id="dChecked"><i></i><span>Checked by me</span></label>
+    <span class="muted" id="dEdited"></span>
+  </div>
+</aside>
+
+<div id="toasts" class="toasts"></div>
+<script src="fx.js"></script>
+<script src="agent.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

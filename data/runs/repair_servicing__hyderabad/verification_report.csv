@@ -1,0 +1,16 @@
+﻿company,city,source_url,source_record,website_resolves,name_on_website,phone_on_website,maps_listing_live,maps_phone_match,contact_channel,result,status,in_final_list,notes
+Toyota,Hyderabad,https://www.openstreetmap.org/node/8111317707,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; email missing
+Toyota,Hyderabad,https://www.openstreetmap.org/node/9919114771,PASS,N/A,N/A,N/A,N/A,N/A,FAIL,DROPPED,Dropped: no phone or email anywhere,No,phone missing; address missing; email missing
+Panasonic Authorized Service Centre,Hyderabad,https://www.openstreetmap.org/node/3628948252,PASS,FAIL,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,website did not load: https://www.panasonic.com/in/; email missing
+Manoj Kumar Electronics Service Centre,Hyderabad,https://www.openstreetmap.org/node/6581371214,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+DB Power Tools,Hyderabad,https://www.openstreetmap.org/node/6582335073,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+Soni Electronics,Hyderabad,https://www.openstreetmap.org/node/6582353387,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+Charbhuja Electrical,Hyderabad,https://www.openstreetmap.org/node/6593421951,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,email missing
+Sri Venkateshwara Electrical Works,Hyderabad,https://www.openstreetmap.org/node/6593421963,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+Sony Electronics,Hyderabad,https://www.openstreetmap.org/node/6593421964,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+Nazaw Pumps and Borewell,Hyderabad,https://www.openstreetmap.org/node/11613000818,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,No,address missing
+Unique Mobile Stationery and Gift Sales and Service,Hyderabad,https://www.openstreetmap.org/node/6581371216,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,No,address missing; email missing
+English,Hyderabad,https://www.openstreetmap.org/node/4375783990,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,No,email missing
+Laxmi Ganapathi Motors,Hyderabad,https://www.openstreetmap.org/node/6571756955 ; https://www.openstreetmap.org/node/6581371215,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,email missing
+Javeed Bike Point,Hyderabad,https://www.openstreetmap.org/node/6575375658,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing
+Riders Bike Point,Hyderabad,https://www.openstreetmap.org/node/6593421939,PASS,N/A,N/A,N/A,N/A,N/A,PASS,KEPT,Listed on OpenStreetMap - confirm by call,Yes,address missing; email missing

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Human Archive BD Agent - Setup and Run Guide</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font: 10.4pt/1.5 "Segoe UI", Inter, Arial, sans-serif; color: #1d2030; margin: 0; }
+  h1 { font-size: 24pt; margin: 0 0 4px; letter-spacing: -.02em; }
+  h2 { font-size: 14pt; margin: 22px 0 8px; padding-bottom: 5px; border-bottom: 2px solid #ff5b4a; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 6px; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  .cover { background: #0b0c12; color: #eceef4; border-radius: 14px; padding: 26px 28px; margin-bottom: 18px; }
+  .cover .tag { display: inline-block; font-size: 8.5pt; letter-spacing: .1em; text-transform: uppercase; color: #ffb39b; margin-bottom: 8px; }
+  .cover p { color: #b8bccb; margin: 6px 0 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.4pt; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th { text-align: left; background: #f1f2f6; padding: 6px 8px; font-weight: 600; border-bottom: 1px solid #d9dbe3; }
+  td { padding: 6px 8px; border-bottom: 1px solid #ebecf1; vertical-align: top; }
+  code, pre { font-family: Consolas, "Cascadia Code", monospace; font-size: 9pt; }
+  code { background: #f1f2f6; padding: 1px 5px; border-radius: 4px; }
+  pre { background: #0f1118; color: #e6e8f0; padding: 10px 12px; border-radius: 8px; margin: 6px 0 10px; white-space: pre-wrap; break-inside: avoid; }
+  ol, ul { margin: 0 0 10px; padding-left: 20px; }
+  li { margin-bottom: 3px; }
+  .ok { color: #0d8a5f; font-weight: 600; } .warn { color: #b26b00; font-weight: 600; } .bad { color: #c4372a; font-weight: 600; }
+  .note { background: #fff6ec; border-left: 4px solid #ffa94d; padding: 8px 12px; border-radius: 6px; margin: 8px 0 12px; break-inside: avoid; }
+  .safe { background: #eefaf4; border-left: 4px solid #2bb37b; padding: 8px 12px; border-radius: 6px; margin: 8px 0 12px; break-inside: avoid; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .small { font-size: 8.8pt; color: #5b6075; }
+</style></head>
+<body>
+
+<div class="cover">
+  <span class="tag">Setup and run guide · 6 December 2026</span>
+  <h1>Human Archive BD Agent</h1>
+  <p>Finds real businesses in an industry and city, verifies them, finds the decision-maker, ranks them and drafts outreach (email and LinkedIn DM, plus follow-ups). Test mode is the default: nothing reaches a business unless you deliberately switch on live sending.</p>
+  <p style="margin-top:12px;color:#eceef4"><b>One command:</b> <code style="background:#1d2030;color:#ffd2c2">python run.py --industry "Repair and Servicing" --city "Delhi NCR" --count 50</code></p>
+</div>
+
+<h2>1. Current status (checked 6 Dec 2026, 23:15 IST)</h2>
+<table>
+  <tr><th style="width:28%">Component</th><th style="width:16%">Status</th><th>Notes</th></tr>
+  <tr><td>Code, pipeline, outputs</td><td class="ok">Working</td><td>End-to-end test: 38/38 checks passed. Final 50-lead Delhi NCR list built and written.</td></tr>
+  <tr><td>Web app (dashboard)</td><td class="ok">Working</td><td>http://127.0.0.1:8000. Leads, map, Ask the agent, drawer, Outreach, Runs, Settings.</td></tr>
+  <tr><td>Gmail send and reply check</td><td class="ok">Working</td><td>SMTP and IMAP login OK (test check sends nothing).</td></tr>
+  <tr><td>Serper web search</td><td class="ok">Working</td><td>Used for LinkedIn lookups and web discovery.</td></tr>
+  <tr><td>Hunter.io contacts</td><td class="ok">Key set</td><td>Free plan: 25 searches per month.</td></tr>
+  <tr><td>LinkedIn (Playwright)</td><td class="ok">Installed</td><td>Opens your logged-in browser, types the DM; you click Send.</td></tr>
+  <tr><td>Gemini (LLM)</td><td class="warn">Daily quota used</td><td>Returns HTTP 429 today. The free tier resets daily; or enable billing in Google AI Studio.</td></tr>
+  <tr><td>Google Maps (Places)</td><td class="warn">Daily quota used</td><td>"SearchTextRequest per day" limit reached. Resets daily, or raise the quota in Google Cloud.</td></tr>
+  <tr><td>Google Sheets upload</td><td class="ok">Working</td><td>50 leads uploaded to the tab "Repair and Servicing - Delhi NCR" (15 columns). Refresh any time with the <b>Google Sheet</b> button or <code>--sheets</code>.</td></tr>
+</table>
+<p class="small">Viewing, filtering, editing and test-sending the existing 50 leads all work now. New searches need the Gemini and Maps quotas to reset first.</p>
+
+<h2>2. What you need</h2>
+<ul>
+  <li>Windows 10/11 (macOS or Linux also work), <b>Python 3.12</b>, Google Chrome.</li>
+  <li>A Gmail account for test sends, with 2-Step Verification turned on.</li>
+  <li>A LinkedIn account, and a <b>connected friend</b> who agrees to receive the test DM.</li>
+  <li>API keys from the services in section 4 (most have free tiers).</li>
+</ul>
+
+<h2>3. Install (once per machine)</h2>
+<p>Copy the whole project folder to the machine. To move your own working setup, copy the folder <i>including</i> <code>.env</code> and <code>keys/</code>. The submission zip leaves both out on purpose.</p>
+<pre>cd Human_Archive_BD_Agent
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m playwright install chromium
+copy .env.example .env        (first time only, then fill in .env)
+.venv\Scripts\python run.py check</pre>
+<p><code>run.py check</code> tests every key and login without sending anything. Every line should start with <b>OK</b>.</p>
+
+<h2>4. The .env file</h2>
+<p>All keys live only in <code>.env</code> in the project folder. Never paste keys into chat, email or code. <code>.env.example</code> shows every setting with no values.</p>
+<table>
+  <tr><th style="width:30%">Setting</th><th style="width:12%">Needed?</th><th>Where to get it / what it does</th></tr>
+  <tr><td><code>GEMINI_API_KEY</code></td><td>Required</td><td>aistudio.google.com/apikey. Reads websites, scores fit, writes drafts. <code>GEMINI_MODEL</code> = gemini-3.5-flash-lite.</td></tr>
+  <tr><td><code>GOOGLE_MAPS_API_KEY</code></td><td>Recommended</td><td>Google Cloud console: enable <b>Places API (New)</b>, create an API key. Finds businesses and confirms they are live. About $0.032 per search.</td></tr>
+  <tr><td><code>SERPER_API_KEY</code></td><td>Recommended</td><td>serper.dev. Web search for LinkedIn profiles of owners.</td></tr>
+  <tr><td><code>HUNTER_API_KEY</code></td><td>Optional</td><td>hunter.io. Named staff emails from a company domain.</td></tr>
+  <tr><td><code>SMTP_USER</code>, <code>SMTP_PASS</code></td><td>Required to send</td><td>Your Gmail address and a 16-character <b>App Password</b> (Google Account &rarr; Security &rarr; 2-Step Verification &rarr; App passwords). Not your normal password.</td></tr>
+  <tr><td><code>SENDER_NAME</code>, <code>SENDER_TITLE</code></td><td>Required</td><td>Signature on every email.</td></tr>
+  <tr><td><code>TEST_EMAIL</code></td><td>Required</td><td>Your own inbox. In test mode every email goes here, tagged [TEST &rarr; intended recipient].</td></tr>
+  <tr><td><code>TEST_LINKEDIN_URL</code></td><td>Required for DMs</td><td>Profile URL of a connected friend. Every test DM goes here.</td></tr>
+  <tr><td><code>GOOGLE_SERVICE_ACCOUNT_FILE</code></td><td>Optional</td><td><code>keys/google-service-account.json</code> (relative to the project, works on any machine). See section 5.</td></tr>
+  <tr><td><code>GOOGLE_SHEET_ID</code></td><td>Optional</td><td>The long code in the sheet URL between <code>/d/</code> and <code>/edit</code>.</td></tr>
+  <tr><td><code>LIVE_SENDING_ENABLED</code></td><td>Leave false</td><td>Must be true <i>and</i> <code>--live</code> <i>and</i> typing SEND before anything reaches a real business.</td></tr>
+  <tr><td><code>DAILY_EMAIL_CAP</code>, <code>LINKEDIN_DAILY_CAP</code></td><td>Defaults</td><td>25 emails and 20 DMs per day protect your accounts.</td></tr>
+  <tr><td><code>FOLLOWUP_DAYS</code></td><td>Default 3,7</td><td>Follow-up 1 and 2 are sent after these many days, and stop on reply or bounce. Use 0,0 for a demo.</td></tr>
+  <tr><td><code>VERIFY_POLICY</code></td><td>Default</td><td>standard, or strict (website or Google Maps confirmation required).</td></tr>
+</table>
+
+<h2>5. Google Sheets (automatic upload)</h2>
+<ol>
+  <li>In console.cloud.google.com, enable <b>Google Sheets API</b> and <b>Google Drive API</b> for your project.</li>
+  <li>IAM &amp; Admin &rarr; Service Accounts &rarr; Create. Open it &rarr; Keys &rarr; Add key &rarr; JSON. A file downloads.</li>
+  <li>Save that file as <code>keys/google-service-account.json</code> inside the project. The <code>keys/</code> folder is git-ignored and left out of the zip.</li>
+  <li>Create a sheet in your own Google account (sheets.new). Service accounts cannot own files, so the sheet must be yours.</li>
+  <li><b>Share</b> the sheet with the service account's email (ends in <code>.iam.gserviceaccount.com</code>) as <b>Editor</b>. "Anyone with the link" is not enough.</li>
+  <li>Put the sheet ID in <code>GOOGLE_SHEET_ID</code>, restart the app, then click <b>Google Sheet</b> in the app or run with <code>--sheets</code>.</li>
+</ol>
+<div class="note"><b>No Google setup?</b> The agent always writes <code>sheet.csv</code> with the same 15 columns. In Google Sheets: File &rarr; Import &rarr; Upload &rarr; Replace current sheet.</div>
+
+<h2>6. LinkedIn</h2>
+<ol>
+  <li>Set <code>TEST_LINKEDIN_URL</code> to a connected friend's profile.</li>
+  <li>The first DM opens a Chrome window. Log in to LinkedIn once; the session is saved in <code>.li_session/</code> (git-ignored).</li>
+  <li>The agent opens the profile, clicks Message and types the draft. <b>You click Send.</b> Limits: 20 per day, 60-180 seconds apart.</li>
+</ol>
+
+<h2>7. Running the agent</h2>
+<h3>Web app (recommended)</h3>
+<p>Double-click <code>start_app.bat</code>. The browser opens at http://127.0.0.1:8000 (only reachable from your own computer). Keep its black window open while you use the app.</p>
+<div class="two">
+<div><ul>
+  <li><b>Leads:</b> choose industry, city and count, click <b>Find leads</b>; live progress with a Stop button.</li>
+  <li><b>Lead map</b> and <b>Ask the agent</b> (Ctrl K), e.g. "high priority with a named owner".</li>
+  <li>Click a lead: why it fits, verification checks, contact with source, editable drafts.</li>
+</ul></div>
+<div><ul>
+  <li><b>Send test email / Send test DM</b> from the lead's Outreach tab.</li>
+  <li><b>Outreach:</b> sent emails and DMs; check replies and send due follow-ups.</li>
+  <li><b>Runs:</b> every run with cost and time. <b>Settings:</b> connection tests.</li>
+</ul></div>
+</div>
+<h3>Command line</h3>
+<table>
+  <tr><th style="width:52%">Command</th><th>What it does</th></tr>
+  <tr><td><code>python run.py --industry "Repair and Servicing" --city "Delhi NCR" --count 50</code></td><td>Full pipeline: discover, verify, enrich, contacts, rank, draft. Writes the sheet.</td></tr>
+  <tr><td><code>python run.py --city "Hyderabad" --count 5</code></td><td>Small test run (do this before 50).</td></tr>
+  <tr><td><code>python run.py send --city "Delhi NCR" --limit 2</code></td><td>Send test emails to <code>TEST_EMAIL</code>.</td></tr>
+  <tr><td><code>python run.py linkedin --city "Delhi NCR" --limit 1</code></td><td>Type a test DM to <code>TEST_LINKEDIN_URL</code>.</td></tr>
+  <tr><td><code>python run.py followups</code> (or <code>followups.bat</code>)</td><td>Check replies and bounces, send due follow-ups.</td></tr>
+  <tr><td><code>python run.py check</code> / <code>list-industries</code></td><td>Test all connections / list configured industries.</td></tr>
+</table>
+<p class="small">Flags: <code>--sheets</code> upload to Google Sheets · <code>--no-places</code> skip Google Maps · <code>--no-web</code> skip web search · <code>--fresh</code> ignore cached checks · <code>--live</code> real businesses (off by default). Use <code>.venv\Scripts\python</code> if the venv is not activated.</p>
+
+<h2>8. Outputs</h2>
+<p>Each run writes to <code>data/runs/&lt;industry&gt;__&lt;city&gt;/</code>. Earlier outputs are archived in <code>history/</code> before being overwritten.</p>
+<table>
+  <tr><th style="width:30%">File</th><th>Contents</th></tr>
+  <tr><td><code>sheet.csv</code></td><td>The 15-column ranked sheet (import into Google Sheets).</td></tr>
+  <tr><td><code>verification_report.csv</code></td><td>Every business checked: each check PASS/FAIL, kept or dropped, and why.</td></tr>
+  <tr><td><code>tracker_full.csv</code>, <code>companies.json</code></td><td>Everything the agent knows per lead, including drafts and follow-ups.</td></tr>
+  <tr><td><code>report.md</code>, <code>run_log.json</code></td><td>Funnel, cost and time per stage. <code>data/runs_history.csv</code> logs every run.</td></tr>
+</table>
+<p>Reference run (Delhi NCR, 50 leads): 1,768 places found &rarr; 1,681 unique &rarr; 79 checked &rarr; 65 verified (14 dropped) &rarr; 50 ranked; 11 with a named decision-maker; cost $2.92; 33.8 minutes.</p>
+
+<h2>9. Safety</h2>
+<div class="safe">
+  <b>Test mode is the default.</b> Emails go to <code>TEST_EMAIL</code> and DMs to <code>TEST_LINKEDIN_URL</code>, never to the businesses. Reaching a real business needs all three: <code>LIVE_SENDING_ENABLED=true</code>, the <code>--live</code> flag, and typing SEND. The web app never sends live.
+</div>
+<ul>
+  <li>No invented names: a contact appears only when a source shows them, otherwise the row says "ask for the owner".</li>
+  <li>Daily caps, duplicate-send blocking, and an unsubscribe line on every email. Before any live sending, set up SPF, DKIM and DMARC on the sending domain.</li>
+</ul>
+
+<h2>10. Troubleshooting</h2>
+<table>
+  <tr><th style="width:36%">Message</th><th>Fix</th></tr>
+  <tr><td>Gemini HTTP 429</td><td>Free-tier limit. Wait for the daily reset, raise <code>LLM_PAUSE</code>, or enable billing. Re-runs reuse cached checks.</td></tr>
+  <tr><td>Google Maps daily quota reached</td><td>Places quota hit; the run continues with OpenStreetMap. Resets daily, or raise the quota in Google Cloud.</td></tr>
+  <tr><td>Google Sheets: caller does not have permission</td><td>Share the sheet with the service-account email as Editor.</td></tr>
+  <tr><td>Gmail login failed</td><td>Use an App Password (16 characters), not your normal password; 2-Step Verification must be on.</td></tr>
+  <tr><td>LinkedIn DM not typed</td><td>Log in when the Chrome window opens; check <code>TEST_LINKEDIN_URL</code> is a connected profile.</td></tr>
+  <tr><td>App will not open</td><td>Run <code>start_app.bat</code> again and keep its window open; check port 8000 is free.</td></tr>
+</table>
+
+<h2>11. Security checklist</h2>
+<ul>
+  <li>Keep <code>.env</code> and <code>keys/</code> private. Never commit or share them; give others <code>.env.example</code>.</li>
+  <li>Rotate any key that was ever pasted into a chat or document: the Google service-account key, the Gemini key and the Gmail App Password.</li>
+  <li>To share results, share the Google Sheet link (Viewer), the demo video and the code without secrets.</li>
+</ul>
+
+</body></html>
