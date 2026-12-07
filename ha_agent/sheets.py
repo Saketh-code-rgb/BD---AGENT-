@@ -149,7 +149,8 @@ def write_outputs(run_path, final, checked):
 
 
 # Column widths (px) for the 15 columns, in order.
-_WIDTHS = [56, 250, 170, 170, 240, 250, 320, 210, 210, 250, 130, 560, 92, 96, 170]
+_WIDTHS = [78, 260, 170, 170, 240, 250, 320, 240, 220, 250, 160, 640, 104, 108, 150]
+_YES, _NO = ((0.86, 0.96, 0.90), (0.07, 0.48, 0.29)), ((0.95, 0.95, 0.97), (0.45, 0.48, 0.56))
 _PRIORITY = {"High": ((0.99, 0.89, 0.87), (0.71, 0.16, 0.11)),
              "Medium": ((1.0, 0.95, 0.83), (0.62, 0.42, 0.0)),
              "Low": ((0.91, 0.93, 0.96), (0.33, 0.37, 0.45))}
@@ -162,6 +163,18 @@ def _tidy(col, value):
         v = re.sub(r"\n\s*\n+", "\n", v).replace("\n--- LinkedIn DM ---\n", "\n\nLINKEDIN DM\n")
     if col == "Source":
         v = v.replace(" | ", "\n")
+    if col == "Why this company":  # the score breakdown, in plain words
+        m = re.search(r"\s*\[score ([\d.]+)/100\+: rubric_fit ([\d.]+)[^\]]*\]", v)
+        if m:
+            v = v[:m.start()].rstrip() + f"\n\nScore {float(m[1]):.0f} · fit {float(m[2]):.0f}/100"
+    if col in ("Person to contact (name + title)", "Backup contact"):
+        m = re.search(r"\s*\[source: ([^\]]*?)\s*(https?://\S+)?\]\s*$", v)
+        src = ""
+        if m:
+            label, url = m[1].strip(), m[2] or ""
+            v = v[:m.start()]
+            src = f"\nSource: {label}" + (f"\n{url}" if url and url not in v else "")
+        v = v.replace(" | ", "\n") + src
     if col == "Company name + website/Maps link":
         name, _, links = v.partition(" - http")
         if links:
@@ -200,7 +213,7 @@ def _style(sh, ws, values):
             "textFormat": {"fontFamily": "Arial", "fontSize": 10, "bold": True, "foregroundColorStyle": {"rgbColor": _rgb((1, 1, 1))}}}},
             "fields": "userEnteredFormat(backgroundColorStyle,wrapStrategy,verticalAlignment,horizontalAlignment,padding,textFormat)"}},
         {"updateDimensionProperties": {"range": {"sheetId": sid, "dimension": "ROWS", "startIndex": 0, "endIndex": 1},
-                                       "properties": {"pixelSize": 78}, "fields": "pixelSize"}},
+                                       "properties": {"pixelSize": 84}, "fields": "pixelSize"}},
         # zebra rows
         {"addBanding": {"bandedRange": {"range": rng(1, n + 1), "rowProperties": {
             "firstBandColorStyle": {"rgbColor": _rgb((1, 1, 1))}, "secondBandColorStyle": {"rgbColor": _rgb((0.965, 0.97, 0.985))}}}}},
@@ -225,6 +238,23 @@ def _style(sh, ws, values):
         reqs.append({"repeatCell": {"range": rng(r, r + 1, 12, 13), "cell": {"userEnteredFormat": {
             "backgroundColorStyle": {"rgbColor": _rgb(bg)}, "textFormat": {"bold": True, "foregroundColorStyle": {"rgbColor": _rgb(fg)}}}},
             "fields": "userEnteredFormat(backgroundColorStyle,textFormat.bold,textFormat.foregroundColorStyle)"}})
+        for c in (13, 14):  # Checked by you / Edited by hand as coloured chips
+            bg, fg = _YES if row[c].strip().lower().startswith("y") else _NO
+            reqs.append({"repeatCell": {"range": rng(r, r + 1, c, c + 1), "cell": {"userEnteredFormat": {
+                "backgroundColorStyle": {"rgbColor": _rgb(bg)}, "textFormat": {"bold": True, "foregroundColorStyle": {"rgbColor": _rgb(fg)}}}},
+                "fields": "userEnteredFormat(backgroundColorStyle,textFormat.bold,textFormat.foregroundColorStyle)"}})
+        # email cell: subject line and the DM label in bold
+        mail, runs = row[11], []
+        first = mail.find("\n")
+        if mail.startswith("Subject:") and first > 0:
+            runs += [{"startIndex": 0, "format": {"bold": True, "fontSize": 9}}, {"startIndex": first, "format": {"bold": False, "fontSize": 9}}]
+        dm = mail.find("LINKEDIN DM")
+        if dm > 0:
+            runs += [{"startIndex": dm, "format": {"bold": True, "fontSize": 9, "foregroundColorStyle": {"rgbColor": _rgb((0.04, 0.4, 0.76))}}},
+                     {"startIndex": dm + len("LINKEDIN DM"), "format": {"bold": False, "fontSize": 9}}]
+        if runs:
+            reqs.append({"updateCells": {"range": rng(r, r + 1, 11, 12), "rows": [{"values": [{
+                "userEnteredValue": {"stringValue": mail}, "textFormatRuns": runs}]}], "fields": "userEnteredValue,textFormatRuns"}})
         name_len = len(row[1].split("\n")[0])
         reqs.append({"updateCells": {"range": rng(r, r + 1, 1, 2), "rows": [{"values": [{
             "userEnteredValue": {"stringValue": row[1]},
@@ -232,8 +262,69 @@ def _style(sh, ws, values):
                               + ([{"startIndex": name_len, "format": {"bold": False, "fontSize": 9, "foregroundColorStyle": {"rgbColor": _rgb((0.16, 0.38, 0.85))}}}]
                                  if name_len < len(row[1]) else [])}]}],
             "fields": "userEnteredValue,textFormatRuns"}})
-    # let every row grow to fit its wrapped text
+    # let every row grow to fit its wrapped text; filter buttons on the header
     reqs.append({"autoResizeDimensions": {"dimensions": {"sheetId": sid, "dimension": "ROWS", "startIndex": 1, "endIndex": n + 1}}})
+    reqs.append({"setBasicFilter": {"filter": {"range": rng(0, n + 1)}}})
+    sh.batch_update({"requests": reqs})
+
+
+def _about(sh, run_path, final, title):
+    """A second tab that explains the sheet: run summary, legend, links."""
+    import gspread
+    log = u.load(run_path / "run_log.json", {})
+    pri = {p: sum(1 for c in final if c.get("priority") == p) for p in ("High", "Medium", "Low")}
+    named = sum(1 for c in final if (c.get("contact") or {}).get("name"))
+    checked = sum(1 for r in review_state(run_path).values() if r.get("checked"))
+    links = [x.split("|", 1) for x in env("SHEET_ABOUT_LINKS").split(";") if "|" in x]
+    cost = log.get("estimated_cost_usd", 0)
+    cost = cost.get("total_usd", 0) if isinstance(cost, dict) else cost or 0
+    rows = [[f"{title} - {len(final)} ranked leads"],
+            [f"Generated by the Human Archive BD agent · {str(log.get('time', ''))[:10]}"], [""],
+            ["RUN SUMMARY", ""],
+            ["Places found", f"{log.get('raw_places', 0):,} ({log.get('candidates', 0):,} unique)"],
+            ["Businesses checked", f"{log.get('checked', '')} ({log.get('verified', '')} verified, {log.get('dropped', '')} dropped)"],
+            ["Ranked leads", f"{len(final)}: {pri['High']} High, {pri['Medium']} Medium, {pri['Low']} Low"],
+            ["Named decision-makers", f"{named} with a source link; {len(final) - named} marked 'ask for owner' (never guessed)"],
+            ["Spot-checked by hand", f"{checked} rows (column N)"],
+            ["Run time / cost", f"{round(log.get('seconds_total', 0) / 60)} min · ${cost:.2f}"], [""],
+            ["HOW TO READ IT", ""],
+            ["Priority", "Top 30% by score = High, next 40% = Medium, rest = Low"],
+            ["Score", "Fit to the industry rubric + sites (chains first) + decides fast + website/email/phone + named contact"],
+            ["Source", "Every business has a Google Maps or website link; every person has the link they were found on"],
+            ["Filter", "Use the filter buttons in the header row of the leads tab to sort or filter"]]
+    if links:
+        rows += [[""], ["LINKS", ""]] + [[k.strip(), f'=HYPERLINK("{v.strip()}","{v.strip()}")'] for k, v in links]
+    try:
+        ws = sh.worksheet("About this sheet"); ws.clear()
+    except gspread.WorksheetNotFound:
+        ws = sh.add_worksheet(title="About this sheet", rows=40, cols=2)
+    ws.update([r + [""] * (2 - len(r)) for r in rows], value_input_option="USER_ENTERED")
+    sid, n = ws.id, len(rows)
+    rng = lambda r0, r1, c0=0, c1=2: {"sheetId": sid, "startRowIndex": r0, "endRowIndex": r1, "startColumnIndex": c0, "endColumnIndex": c1}
+    fmt = lambda r, f, fields: {"repeatCell": {"range": r, "cell": {"userEnteredFormat": f}, "fields": f"userEnteredFormat({fields})"}}
+    reqs = [{"updateSheetProperties": {"properties": {"sheetId": sid, "index": 1, "gridProperties": {"hideGridlines": True},
+                                                      "tabColorStyle": {"rgbColor": _rgb((0.11, 0.12, 0.18))}},
+                                       "fields": "index,gridProperties.hideGridlines,tabColorStyle"}},
+            fmt(rng(0, n), {"wrapStrategy": "WRAP", "verticalAlignment": "MIDDLE", "padding": {"top": 6, "bottom": 6, "left": 12, "right": 12},
+                            "textFormat": {"fontFamily": "Arial", "fontSize": 11, "foregroundColorStyle": {"rgbColor": _rgb((0.15, 0.17, 0.22))}}},
+                "wrapStrategy,verticalAlignment,padding,textFormat"),
+            fmt(rng(0, 1), {"textFormat": {"fontFamily": "Arial", "fontSize": 18, "bold": True}}, "textFormat"),
+            fmt(rng(1, 2), {"textFormat": {"fontFamily": "Arial", "fontSize": 10, "italic": True, "foregroundColorStyle": {"rgbColor": _rgb((0.45, 0.48, 0.56))}}}, "textFormat"),
+            fmt(rng(3, n, 0, 1), {"textFormat": {"fontFamily": "Arial", "fontSize": 11, "bold": True}}, "textFormat"),
+            {"mergeCells": {"range": rng(0, 1), "mergeType": "MERGE_ALL"}}, {"mergeCells": {"range": rng(1, 2), "mergeType": "MERGE_ALL"}},
+            {"updateDimensionProperties": {"range": {"sheetId": sid, "dimension": "COLUMNS", "startIndex": 0, "endIndex": 1}, "properties": {"pixelSize": 230}, "fields": "pixelSize"}},
+            {"updateDimensionProperties": {"range": {"sheetId": sid, "dimension": "COLUMNS", "startIndex": 1, "endIndex": 2}, "properties": {"pixelSize": 720}, "fields": "pixelSize"}}]
+    for i, r in enumerate(rows):  # section headings as dark bars
+        if r[0] in ("RUN SUMMARY", "HOW TO READ IT", "LINKS"):
+            reqs.append(fmt(rng(i, i + 1), {"backgroundColorStyle": {"rgbColor": _rgb((0.11, 0.12, 0.18))},
+                                            "textFormat": {"bold": True, "fontSize": 10, "foregroundColorStyle": {"rgbColor": _rgb((1, 1, 1))}}},
+                            "backgroundColorStyle,textFormat"))
+            reqs.append({"updateBorders": {"range": rng(i, i + 1), "bottom": {"style": "SOLID_MEDIUM", "colorStyle": {"rgbColor": _rgb((0.95, 0.36, 0.25))}}}})
+        elif len(r) > 1 and r[1].startswith("=HYPERLINK"):
+            reqs.append(fmt(rng(i, i + 1, 1, 2), {"textFormat": {"underline": True, "foregroundColorStyle": {"rgbColor": _rgb((0.07, 0.36, 0.85))}}}, "textFormat"))
+            reqs.append({"updateBorders": {"range": rng(i, i + 1), "bottom": {"style": "SOLID", "colorStyle": {"rgbColor": _rgb((0.9, 0.91, 0.94))}}}})
+        elif i > 3 and r[0]:
+            reqs.append({"updateBorders": {"range": rng(i, i + 1), "bottom": {"style": "SOLID", "colorStyle": {"rgbColor": _rgb((0.9, 0.91, 0.94))}}}})
     sh.batch_update({"requests": reqs})
 
 
@@ -258,8 +349,10 @@ def export_google_sheet(run_path, final, title):
         ws.update([SHEET_COLUMNS] + values)
         try:
             _style(sh, ws, values)
+            _about(sh, run_path, final, title)
         except Exception as e:  # styling is cosmetic: never fail the export over it
             u.log_error("sheets-style", title, e)
+            print(f"   (sheet styling skipped: {e})")
         print(f"   Google Sheet updated: tab '{title[:90]}'")
         return sh.url
     except Exception as e:
