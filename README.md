@@ -1,5 +1,19 @@
 # Human Archive BD Agent
 
+**BD Intern Assessment · Repair and Servicing · Delhi NCR** · by Saketh
+
+| | |
+|---|---|
+| ▶ **Demo video (1:55)** | [Watch on Google Drive](https://drive.google.com/file/d/1vuvqx_evVaMNMKPvChR8X2mARF1H99vE/view?usp=sharing): the agent running live, then sending the first email and LinkedIn DM (test mode) |
+| 🌐 **Try it in the browser** | [bd-agent.netlify.app](https://bd-agent.netlify.app): the web app with this run's real output (read-only) |
+| 📊 **Google Sheet (50 leads)** | [Open the sheet](https://docs.google.com/spreadsheets/d/1uw6OS5UXNWdbhKV6ALGOji94dCnTUvpy0WyEZ2KgOPM/edit?usp=sharing): 15 columns, ranked, verified |
+| 📄 **Write-up (2 pages)** | [Read the PDF](https://drive.google.com/file/d/1Fvr_UWzHEA1V8S2Kt6BPuScaA_J0fRhZ/view?usp=sharing): how it works, how it was checked, outreach, numbers, what's left |
+| 🛠 **Setup guide** | [docs/Human_Archive_BD_Agent_Setup_Guide.pdf](docs/Human_Archive_BD_Agent_Setup_Guide.pdf) |
+
+**This run:** 1,768 places found → 79 checked → 65 verified → **top 50 ranked** · 11 named decision-makers (39 "ask for owner", never guessed) · 34 min · **$2.92** ($0.06 per lead) · 10 rows spot-checked by hand, all correct.
+
+---
+
 One command gives you a ranked list of **real** businesses, with contacts, drafts for a first email and a LinkedIn DM, and follow-ups. Pick any industry and any city:
 
 ```bash
