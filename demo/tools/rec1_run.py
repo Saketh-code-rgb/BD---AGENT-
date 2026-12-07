@@ -17,9 +17,9 @@ with sync_playwright() as p:
     pg = ctx.new_page(); w = pg.wait_for_timeout; cap = lambda t: pg.evaluate(CAP, t)
     t0 = time.time()
 
-    # Google Maps + Gemini daily quotas are used up today: run on cached discovery (OpenStreetMap) and cached checks
+    # Live Google Places + Gemini + Hunter; the slow open-web discovery step is skipped to keep the clip short
     def add_flags(route):
-        body = json.loads(route.request.post_data or "{}"); body.update(use_web=False, use_places=False)
+        body = json.loads(route.request.post_data or "{}"); body.update(use_web=False, use_places=True)
         route.continue_(post_data=json.dumps(body))
     pg.route("**/api/run", add_flags)
 
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     pg.fill("#count", "5"); pg.dispatch_event("#count", "input"); w(1500)
     pg.hover("#findBtn"); w(800)
     pg.click("#findBtn"); marks["start"] = time.time() - t0
-    cap("The agent is working - discovering, verifying each business, reading sites, ranking, drafting"); w(6000)
+    cap("Live: Google Maps + OpenStreetMap discovery → verify each business → Gemini reads the site → rank → draft"); w(6000)
     cap("Live feed of businesses assessed + the agent's own log"); w(6000)
     cap("")
     marks["wait_from"] = time.time() - t0
