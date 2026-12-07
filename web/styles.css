@@ -633,3 +633,57 @@ body::before { opacity: .12; }
 .top { background: rgba(4, 5, 7, .55); }
 @media (max-width: 720px) { .sphere-wrap { width: 320px; height: 290px; margin-bottom: -70px; } .sphere-wrap .core { inset: 124px 140px; } .beams { display: none; } }
 @media (prefers-reduced-motion: reduce) { .grain { display: none; } }
+
+/* ===================================================== v5: hosted demo (read-only) */
+.pill.demo { color: #ffd2c2; border-color: rgba(255, 138, 92, .35); background: linear-gradient(90deg, rgba(255, 91, 74, .12), rgba(167, 139, 250, .12)); letter-spacing: .06em; }
+.pill.demo i { background: var(--rec2); box-shadow: 0 0 10px var(--rec2); }
+.static-cta { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 6px auto 0; max-width: 900px; }
+.static-cta .primary, .static-cta .ghost, .di-links a { height: 48px; padding: 0 22px; border-radius: 14px; font-size: 14.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.static-cta .ghost, .di-links a.ghost { color: var(--text); }
+.static-cta .primary span { display: inline-block; animation: bob 1.8s ease-in-out infinite; }
+.di-links a.primary { background: linear-gradient(135deg, var(--rec), var(--rec2)); color: #fff; border: 0; box-shadow: 0 10px 30px -10px rgba(255, 91, 74, .7); }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+.demo-info { position: relative; z-index: 2; max-width: 1216px; margin: 34px auto 10px; padding: 0 0; }
+.di-head { text-align: center; margin-bottom: 26px; }
+.di-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 14px; border-radius: 99px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #ffcfbf; border: 1px solid rgba(255, 138, 92, .28); background: rgba(255, 91, 74, .07); }
+.di-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rec2); box-shadow: 0 0 12px var(--rec2); animation: pulse 2s infinite; }
+.di-head h2 { font: 700 34px/1.15 var(--display); letter-spacing: -.02em; margin: 0 0 12px; }
+.di-head h2 em { font-style: normal; background: linear-gradient(120deg, var(--rec) 10%, var(--rec2) 50%, var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.di-lede { max-width: 760px; margin: 0 auto; color: #b4b8c8; font-size: 15.5px; line-height: 1.65; }
+.di-grid { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 18px; align-items: stretch; }
+.di-card { position: relative; padding: 26px 26px 22px; border-radius: 20px; border: 1px solid var(--line2); overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)); backdrop-filter: blur(12px); }
+.di-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--acc); opacity: .9; }
+.di-card::after { content: ""; position: absolute; width: 260px; height: 260px; right: -110px; top: -130px; border-radius: 50%; background: var(--acc); filter: blur(70px); opacity: .13; pointer-events: none; }
+.di-card.ok { --acc: var(--mint); } .di-card.agent { --acc: var(--sky); } .di-card.why { --acc: var(--rec2); }
+.di-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 18px; color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 35%, transparent); margin-bottom: 14px; }
+.di-card h3 { margin: 0 0 14px; font: 650 18px var(--display); letter-spacing: -.01em; }
+.di-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.di-card li { position: relative; padding-left: 22px; color: #c9ccd8; font-size: 14px; line-height: 1.5; }
+.di-card li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 8px var(--acc); }
+.di-card li b { color: #fff; font-weight: 600; }
+.di-card dl { margin: 0; display: grid; grid-template-columns: 112px 1fr; gap: 11px 14px; }
+.di-card dt { font-weight: 650; color: #ffd2c2; font-size: 13.5px; }
+.di-card dd { margin: 0; color: #c9ccd8; font-size: 13.5px; line-height: 1.5; }
+.di-run { margin-top: 18px; display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 18px 22px; border-radius: 18px;
+  border: 1px dashed var(--line2); background: rgba(255, 255, 255, .02); }
+.di-run b { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.di-run code { font: 13.5px/1.4 ui-monospace, "JetBrains Mono", Consolas, monospace; color: #ffe1d6; background: rgba(0, 0, 0, .35); border: 1px solid var(--line); padding: 8px 12px; border-radius: 10px; display: inline-block; }
+.di-links { display: flex; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 1000px) { .di-grid { grid-template-columns: 1fr; } .di-head h2 { font-size: 27px; } }
+
+/* demo banner (hosted only) */
+#demoBanner { position: relative; z-index: 41; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px 20px;
+  font: 13.5px/1.4 var(--font); color: #e9e3f5; background: linear-gradient(90deg, rgba(255, 91, 74, .16), rgba(167, 139, 250, .14), rgba(94, 242, 184, .1));
+  border-bottom: 1px solid rgba(255, 150, 110, .22); }
+#demoBanner .db-tag { font-size: 11px; font-weight: 700; letter-spacing: .14em; padding: 4px 10px; border-radius: 99px; color: #fff; background: linear-gradient(135deg, var(--rec), var(--rec2)); }
+#demoBanner a { color: #ffd2c2; font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(255, 210, 194, .35); }
+#demoBanner a:hover { color: #fff; border-color: #fff; }
+#demoBanner .db-sep { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, .3); }
+
+/* v5: table fits its card at 1280px+ (no sideways scroll) */
+#results th, #results td { padding-left: 10px; padding-right: 10px; }
+#results td .bizrow { max-width: 300px; }
+#results td .bizrow b, #results td .bizrow small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 250px; }

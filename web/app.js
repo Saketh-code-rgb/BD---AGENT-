@@ -45,6 +45,29 @@ async function staticApi(path, opts) {
   if (!file) throw new Error(STATIC_MSG);
   const r = await fetch(`data/${file}.json`); return r.json();
 }
+/* Hosted demo: swap the search form for clear actions and show what runs where. */
+function staticMode(pill) {
+  const C = window.STATIC;
+  pill.className = "pill demo"; pill.innerHTML = "<i></i> READ-ONLY DEMO";
+  const links = [
+    C.video && ["▶ Demo video", C.video, "primary"],
+    C.github && ["GitHub code", C.github, ""],
+    C.sheet_url && ["Google Sheet", C.sheet_url, ""],
+  ].filter(Boolean);
+  const a = ([t, h, k]) => `<a class="ghost ${k}" href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  const form = $("#searchForm");
+  form.hidden = true;
+  form.insertAdjacentHTML("afterend", `<div class="static-cta">
+      <button class="primary" type="button" id="ctaExplore">Explore the 50 leads <span>↓</span></button>
+      <button class="ghost" type="button" id="ctaWhy">Why can't I search here?</button>
+      ${links.map(a).join("")}
+    </div>`);
+  $("#ctaExplore").onclick = () => $("#results").scrollIntoView({ behavior: "smooth" });
+  $("#ctaWhy").onclick = () => $("#demoInfo").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("#demoInfo").hidden = false;
+  $("#diLinks").innerHTML = links.map(a).join("");
+}
+const STATIC_ETA = "Live search needs API keys and runs for about 34 minutes, so it runs on the agent, not on this website.";
 async function api(path, opts = {}) {
   if (window.STATIC) return staticApi(path, opts);
   const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
@@ -68,6 +91,7 @@ async function init() {
   const pill = $("#modePill");
   if (S.meta.live) { pill.className = "pill live"; pill.innerHTML = "<i></i> LIVE SENDING ON"; }
   else pill.innerHTML = `<i></i> TEST MODE · emails → ${esc(S.meta.test_email || "not set")}`;
+  if (window.STATIC) staticMode(pill);
 
   const ind = $("#industry");
   for (const i of S.meta.industries) ind.append(new Option(i.label, i.label));
@@ -168,7 +192,7 @@ function eta() {
   const m = S.meta?.markets.find((x) => x.label === $("#city").value);
   const cities = m ? m.cities.length : 1;
   const lo = Math.round(3 * cities + n * 0.4), hi = Math.round(7 * cities + n * 0.8);
-  $("#eta").textContent = `About ${lo}–${hi} minutes · nothing is sent while searching · checked businesses are cached, so re-runs are fast`;
+  $("#eta").textContent = window.STATIC ? STATIC_ETA : `About ${lo}–${hi} minutes · nothing is sent while searching · checked businesses are cached, so re-runs are fast`;
 }
 
 /* ================================================================ leads */
@@ -216,7 +240,7 @@ function renderKpis() {
     ["Decision-makers", fmt(named), "named, with source", "var(--violet)"],
     ["Run time", s.seconds_total ? `${Math.max(1, Math.round(s.seconds_total / 60))}m` : "—",
       s.reused_from_cache ? `${fmt(s.llm_assessed)} new · ${s.reused_from_cache} cached` : `${fmt(s.llm_assessed)} LLM checks`, "var(--amber)"],
-    ["Cost", `$${cost.toFixed(3)}`, `$${(s.cost_per_lead_usd ?? 0).toFixed(4)} / lead`, "#e879f9"],
+    ["Cost", `$${cost.toFixed(2)}`, `$${(s.cost_per_lead_usd ?? 0).toFixed(2)} per lead`, "#e879f9"],
   ];
   $("#kpis").innerHTML = k.map(([a, b, c, col], i) =>
     `<div class="kpi" style="--c:${col};animation-delay:${i * 50}ms"><span>${a}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join("");
@@ -307,7 +331,7 @@ function renderTable() {
       <td><div class="score"><div class="track"><i style="width:${(l.score / maxScore) * 100}%"></i></div><b>${Math.round(l.score)}</b></div></td>
       <td><span class="prio ${esc(l.priority)}">${esc(l.priority)}</span></td>
       <td><div class="who ${who ? "" : "none"}">${who || "Ask for owner"}</div></td>
-      <td><span class="chan ${esc(l.channel.split(" ")[0])}">${esc(l.channel)}</span></td>
+      <td><span class="chan ${esc(l.channel.split(" ")[0])}" title="${esc(l.channel)}">${esc(l.channel.replace("Email (company inbox)", "Inbox"))}</span></td>
       <td><div class="st">
         <span class="${l.checked ? "on" : ""}" title="${l.checked ? "Checked by you" : "Not reviewed yet"}">${ICON.check}</span>
         <span class="${l.email_status ? "on" : ""}" title="${l.email_status ? "Email: " + esc(l.email_status.status) : "Email not sent"}">${ICON.mail}</span>

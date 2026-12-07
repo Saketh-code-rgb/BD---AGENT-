@@ -91,6 +91,59 @@
     <div class="pnode"><div class="pico">➤</div><b>Send</b><small>test mode · human OK</small></div>
   </section>
 
+  <!-- Shown only on the hosted (static) demo: what works here, and why the rest can't. -->
+  <section class="demo-info" id="demoInfo" hidden>
+    <div class="di-head">
+      <p class="di-eyebrow"><span class="di-dot"></span> About this hosted demo</p>
+      <h2>The agent's real output, <em>read-only</em> on Netlify</h2>
+      <p class="di-lede">Everything below is the actual result of one agent run: 1,768 places found, 79 checked, 65 verified, top 50 ranked. You can explore all of it here. Searching and sending need API keys and a long-running Python process, so they run on the agent itself.</p>
+    </div>
+    <div class="di-grid">
+      <article class="di-card ok">
+        <div class="di-ico">✓</div>
+        <h3>Works here</h3>
+        <ul>
+          <li>Browse, filter and sort all <b>50 verified leads</b></li>
+          <li>Open a lead: verification evidence, contact + source, drafted email and DM</li>
+          <li>Lead map, agent insights and funnel</li>
+          <li><b>Ask the agent</b> (Ctrl K): answered in your browser</li>
+          <li>Audit of all <b>79 businesses checked</b>, kept or dropped</li>
+          <li>Download the sheet, tracker and run report</li>
+        </ul>
+      </article>
+      <article class="di-card agent">
+        <div class="di-ico">⚙</div>
+        <h3>Runs on the agent only</h3>
+        <ul>
+          <li>Searching Google Maps + OpenStreetMap</li>
+          <li>Checking websites and Maps listings</li>
+          <li>AI reading of each business (Gemini)</li>
+          <li>Finding decision-makers (Hunter, Serper)</li>
+          <li>Sending email (Gmail) and typing LinkedIn DMs</li>
+          <li>Follow-ups on day 3 and day 7</li>
+        </ul>
+      </article>
+      <article class="di-card why">
+        <div class="di-ico">!</div>
+        <h3>Why not on Netlify</h3>
+        <dl>
+          <dt>No API keys</dt><dd>A public website can't hide keys. Anyone could use up the Google Places budget and AI quota.</dd>
+          <dt>Static hosting</dt><dd>Netlify serves files. Its Functions run JavaScript or Go, not the Python agent.</dd>
+          <dt>Time limits</dt><dd>Functions stop after 10–26 s (background: 15 min). One run takes about 34 min.</dd>
+          <dt>No browser</dt><dd>LinkedIn DMs need a real Chrome logged in to my account.</dd>
+          <dt>Safety</dt><dd>No messages to the listed businesses: sending stays on my machine, in test mode.</dd>
+        </dl>
+      </article>
+    </div>
+    <div class="di-run">
+      <div>
+        <b>Run the real agent</b>
+        <code>python run.py --industry "Repair and Servicing" --city "Delhi NCR" --count 50</code>
+      </div>
+      <div class="di-links" id="diLinks"></div>
+    </div>
+  </section>
+
   <section id="live" class="card live" hidden>
     <div class="live-head">
       <div>

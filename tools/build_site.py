@@ -17,6 +17,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--city", default="Delhi NCR")
 ap.add_argument("--industry", default="Repair and Servicing")
 ap.add_argument("--base", default="http://127.0.0.1:8000")
+ap.add_argument("--github", default="https://github.com/Saketh-code-rgb/BD---AGENT-", help="code link shown on the site")
+ap.add_argument("--video", default="", help="demo video link shown on the site (optional)")
 a = ap.parse_args()
 
 SITE = ROOT / "site"
@@ -52,15 +54,17 @@ for kind, ext in (("sheet", "csv"), ("verification", "csv"), ("tracker", "csv"),
         (SITE / "data" / f"{kind}.{ext}").write_bytes(r.read())
 
 sheet = f"https://docs.google.com/spreadsheets/d/{config.env('GOOGLE_SHEET_ID')}" if config.env("GOOGLE_SHEET_ID") else ""
-cfg = {"city": a.city, "industry": a.industry, "sheet_url": sheet}
+cfg = {"city": a.city, "industry": a.industry, "sheet_url": sheet, "github": a.github, "video": a.video}
 html = (SITE / "index.html").read_text(encoding="utf-8")
-banner = """
-<div id="demoBanner" style="position:relative;z-index:41;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;
-  padding:9px 18px;font:13px/1.4 Segoe UI,Inter,sans-serif;color:#ffd9cc;background:linear-gradient(90deg,rgba(255,91,74,.16),rgba(167,139,250,.16));
-  border-bottom:1px solid rgba(255,150,110,.25)">
-  <b style="color:#fff">Hosted demo</b>
-  <span>The agent's real output: 50 verified Repair &amp; Servicing leads in Delhi NCR. Browse, filter, open a lead, ask the agent (Ctrl K), download the sheet.</span>
-  <span style="opacity:.8">Searching and sending run on the agent itself (my keys and logins) - see the demo video.</span>
+video = f'<span class="db-sep"></span><a href="{a.video}" target="_blank" rel="noopener">Watch the demo video</a>' if a.video else ""
+banner = f"""
+<div id="demoBanner">
+  <span class="db-tag">READ-ONLY DEMO</span>
+  <span>Real output of one agent run: 50 verified {a.industry} leads in {a.city}.</span>
+  <span class="db-sep"></span>
+  <span>No API keys on this site, and Netlify can't run the Python agent, so search and sending are off.</span>
+  <a href="#demoInfo" onclick="document.getElementById('demoInfo').scrollIntoView({{behavior:'smooth'}});return false">Why?</a>
+  {video}
 </div>"""
 html = html.replace("<header class=\"top\">", banner + "\n<header class=\"top\">", 1)
 html = html.replace('<script src="fx.js"></script>', f"<script>window.STATIC = {json.dumps(cfg)}; localStorage.setItem('ha_city', {json.dumps(a.city)}); localStorage.setItem('ha_ind', {json.dumps(a.industry)});</script>\n<script src=\"fx.js\"></script>", 1)
